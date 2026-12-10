@@ -1,0 +1,671 @@
+{
+  "total_training_samples": 1654,
+  "features": [
+    "temperature",
+    "dissolved_oxygen",
+    "ph",
+    "conductivity",
+    "bod",
+    "nitrate"
+  ],
+  "best_model_name": "Random Forest Regressor",
+  "regression_results": {
+    "Random Forest Regressor": {
+      "r2_test": 0.8542,
+      "mae_test": 9.5991,
+      "rmse_test": 12.1276,
+      "cv_r2_mean": 0.8612,
+      "cv_r2_std": 0.0031
+    },
+    "Gradient Boosting Regressor": {
+      "r2_test": 0.8522,
+      "mae_test": 9.6125,
+      "rmse_test": 12.2098,
+      "cv_r2_mean": 0.8616,
+      "cv_r2_std": 0.0085
+    },
+    "Ridge Regression (L2 Baseline)": {
+      "r2_test": 0.2715,
+      "mae_test": 19.1896,
+      "rmse_test": 27.108,
+      "cv_r2_mean": 0.4346,
+      "cv_r2_std": 0.0921
+    },
+    "Support Vector Regressor (SVR)": {
+      "r2_test": 0.3214,
+      "mae_test": 20.3204,
+      "rmse_test": 26.1638,
+      "cv_r2_mean": 0.2676,
+      "cv_r2_std": 0.0401
+    }
+  },
+  "feature_importance": {
+    "temperature": 0.0295,
+    "dissolved_oxygen": 0.0664,
+    "ph": 0.075,
+    "conductivity": 0.0941,
+    "bod": 0.7043,
+    "nitrate": 0.0308
+  },
+  "hotspot_classifier_metrics": {
+    "accuracy": 0.9275,
+    "precision": 0.9697,
+    "recall": 0.7442,
+    "f1_score": 0.8421,
+    "roc_auc": 0.9618
+  },
+  "rapid_sensing_model": {
+    "description": "Rapid in-situ WQI estimation without slow 5-day BOD laboratory incubation",
+    "features_used": [
+      "temperature",
+      "dissolved_oxygen",
+      "ph",
+      "conductivity",
+      "nitrate"
+    ],
+    "r2_test": 0.7698,
+    "mae_test": 11.3078
+  },
+  "test_sample_predictions": [
+    {
+      "actual_wqi": 75.5,
+      "predicted_wqi": 91.33,
+      "bod": 1.4,
+      "dissolved_oxygen": 7.0
+    },
+    {
+      "actual_wqi": 60.5,
+      "predicted_wqi": 57.13,
+      "bod": 1.4,
+      "dissolved_oxygen": 5.8
+    },
+    {
+      "actual_wqi": 48.7,
+      "predicted_wqi": 55.92,
+      "bod": 0.8,
+      "dissolved_oxygen": 7.0
+    },
+    {
+      "actual_wqi": 68.0,
+      "predicted_wqi": 71.99,
+      "bod": 2.0,
+      "dissolved_oxygen": 7.4
+    },
+    {
+      "actual_wqi": 83.8,
+      "predicted_wqi": 77.09,
+      "bod": 1.8,
+      "dissolved_oxygen": 5.6
+    },
+    {
+      "actual_wqi": 36.9,
+      "predicted_wqi": 37.36,
+      "bod": 1.7,
+      "dissolved_oxygen": 7.4
+    },
+    {
+      "actual_wqi": 49.3,
+      "predicted_wqi": 56.99,
+      "bod": 1.1,
+      "dissolved_oxygen": 5.6
+    },
+    {
+      "actual_wqi": 78.2,
+      "predicted_wqi": 65.6,
+      "bod": 1.0,
+      "dissolved_oxygen": 7.1
+    },
+    {
+      "actual_wqi": 143.7,
+      "predicted_wqi": 117.77,
+      "bod": 5.5,
+      "dissolved_oxygen": 1.8
+    },
+    {
+      "actual_wqi": 46.4,
+      "predicted_wqi": 60.71,
+      "bod": 1.3,
+      "dissolved_oxygen": 6.6
+    },
+    {
+      "actual_wqi": 45.1,
+      "predicted_wqi": 63.05,
+      "bod": 1.5,
+      "dissolved_oxygen": 6.98
+    },
+    {
+      "actual_wqi": 57.2,
+      "predicted_wqi": 62.95,
+      "bod": 2.09,
+      "dissolved_oxygen": 6.6
+    },
+    {
+      "actual_wqi": 128.4,
+      "predicted_wqi": 145.8,
+      "bod": 158.8,
+      "dissolved_oxygen": 4.6
+    },
+    {
+      "actual_wqi": 98.9,
+      "predicted_wqi": 94.94,
+      "bod": 0.5,
+      "dissolved_oxygen": 7.1
+    },
+    {
+      "actual_wqi": 121.0,
+      "predicted_wqi": 96.47,
+      "bod": 3.1,
+      "dissolved_oxygen": 6.8
+    },
+    {
+      "actual_wqi": 121.8,
+      "predicted_wqi": 123.18,
+      "bod": 6.27,
+      "dissolved_oxygen": 5.2
+    },
+    {
+      "actual_wqi": 64.2,
+      "predicted_wqi": 71.85,
+      "bod": 1.5,
+      "dissolved_oxygen": 6.3
+    },
+    {
+      "actual_wqi": 57.7,
+      "predicted_wqi": 54.23,
+      "bod": 0.6,
+      "dissolved_oxygen": 6.6
+    },
+    {
+      "actual_wqi": 38.3,
+      "predicted_wqi": 58.52,
+      "bod": 0.4,
+      "dissolved_oxygen": 6.8
+    },
+    {
+      "actual_wqi": 64.8,
+      "predicted_wqi": 79.19,
+      "bod": 1.4,
+      "dissolved_oxygen": 6.3
+    },
+    {
+      "actual_wqi": 97.2,
+      "predicted_wqi": 91.8,
+      "bod": 2.4,
+      "dissolved_oxygen": 2.0
+    },
+    {
+      "actual_wqi": 66.5,
+      "predicted_wqi": 67.18,
+      "bod": 3.4,
+      "dissolved_oxygen": 6.4
+    },
+    {
+      "actual_wqi": 145.5,
+      "predicted_wqi": 147.93,
+      "bod": 21.8,
+      "dissolved_oxygen": 3.1
+    },
+    {
+      "actual_wqi": 45.5,
+      "predicted_wqi": 55.06,
+      "bod": 2.2,
+      "dissolved_oxygen": 6.9
+    },
+    {
+      "actual_wqi": 37.9,
+      "predicted_wqi": 45.52,
+      "bod": 1.8,
+      "dissolved_oxygen": 7.3
+    },
+    {
+      "actual_wqi": 64.6,
+      "predicted_wqi": 68.48,
+      "bod": 3.5,
+      "dissolved_oxygen": 6.8
+    },
+    {
+      "actual_wqi": 83.4,
+      "predicted_wqi": 81.2,
+      "bod": 1.7,
+      "dissolved_oxygen": 7.4
+    },
+    {
+      "actual_wqi": 35.9,
+      "predicted_wqi": 58.99,
+      "bod": 1.4,
+      "dissolved_oxygen": 6.7
+    },
+    {
+      "actual_wqi": 80.3,
+      "predicted_wqi": 71.27,
+      "bod": 0.5,
+      "dissolved_oxygen": 6.7
+    },
+    {
+      "actual_wqi": 144.2,
+      "predicted_wqi": 142.23,
+      "bod": 22.0,
+      "dissolved_oxygen": 4.8
+    },
+    {
+      "actual_wqi": 53.8,
+      "predicted_wqi": 55.9,
+      "bod": 0.8,
+      "dissolved_oxygen": 7.1
+    },
+    {
+      "actual_wqi": 79.0,
+      "predicted_wqi": 67.01,
+      "bod": 1.3,
+      "dissolved_oxygen": 6.7
+    },
+    {
+      "actual_wqi": 81.8,
+      "predicted_wqi": 69.35,
+      "bod": 1.2,
+      "dissolved_oxygen": 6.6
+    },
+    {
+      "actual_wqi": 38.9,
+      "predicted_wqi": 42.34,
+      "bod": 1.3,
+      "dissolved_oxygen": 7.1
+    },
+    {
+      "actual_wqi": 50.1,
+      "predicted_wqi": 64.89,
+      "bod": 1.9,
+      "dissolved_oxygen": 5.6
+    },
+    {
+      "actual_wqi": 138.7,
+      "predicted_wqi": 138.58,
+      "bod": 13.0,
+      "dissolved_oxygen": 5.3
+    },
+    {
+      "actual_wqi": 139.9,
+      "predicted_wqi": 103.4,
+      "bod": 5.3,
+      "dissolved_oxygen": 6.5
+    },
+    {
+      "actual_wqi": 81.6,
+      "predicted_wqi": 76.4,
+      "bod": 1.7,
+      "dissolved_oxygen": 6.3
+    },
+    {
+      "actual_wqi": 103.1,
+      "predicted_wqi": 99.69,
+      "bod": 0.9,
+      "dissolved_oxygen": 6.8
+    },
+    {
+      "actual_wqi": 72.9,
+      "predicted_wqi": 73.95,
+      "bod": 5.0,
+      "dissolved_oxygen": 6.9
+    },
+    {
+      "actual_wqi": 43.5,
+      "predicted_wqi": 40.11,
+      "bod": 1.52,
+      "dissolved_oxygen": 8.35
+    },
+    {
+      "actual_wqi": 68.6,
+      "predicted_wqi": 73.13,
+      "bod": 1.6,
+      "dissolved_oxygen": 7.3
+    },
+    {
+      "actual_wqi": 50.9,
+      "predicted_wqi": 61.12,
+      "bod": 1.3,
+      "dissolved_oxygen": 5.5
+    },
+    {
+      "actual_wqi": 151.9,
+      "predicted_wqi": 141.92,
+      "bod": 21.5,
+      "dissolved_oxygen": 4.7
+    },
+    {
+      "actual_wqi": 72.3,
+      "predicted_wqi": 73.75,
+      "bod": 5.2,
+      "dissolved_oxygen": 6.8
+    },
+    {
+      "actual_wqi": 76.2,
+      "predicted_wqi": 57.42,
+      "bod": 1.6,
+      "dissolved_oxygen": 6.3
+    },
+    {
+      "actual_wqi": 30.5,
+      "predicted_wqi": 33.37,
+      "bod": 1.2,
+      "dissolved_oxygen": 8.4
+    },
+    {
+      "actual_wqi": 51.8,
+      "predicted_wqi": 65.77,
+      "bod": 0.8,
+      "dissolved_oxygen": 7.0
+    },
+    {
+      "actual_wqi": 90.9,
+      "predicted_wqi": 61.08,
+      "bod": 1.2,
+      "dissolved_oxygen": 6.7
+    },
+    {
+      "actual_wqi": 88.0,
+      "predicted_wqi": 88.8,
+      "bod": 1.0,
+      "dissolved_oxygen": 6.9
+    },
+    {
+      "actual_wqi": 66.1,
+      "predicted_wqi": 52.03,
+      "bod": 0.6,
+      "dissolved_oxygen": 6.8
+    },
+    {
+      "actual_wqi": 73.0,
+      "predicted_wqi": 86.04,
+      "bod": 1.3,
+      "dissolved_oxygen": 6.3
+    },
+    {
+      "actual_wqi": 47.4,
+      "predicted_wqi": 46.65,
+      "bod": 0.7,
+      "dissolved_oxygen": 7.2
+    },
+    {
+      "actual_wqi": 133.8,
+      "predicted_wqi": 94.26,
+      "bod": 3.0,
+      "dissolved_oxygen": 5.1
+    },
+    {
+      "actual_wqi": 73.5,
+      "predicted_wqi": 60.79,
+      "bod": 3.0,
+      "dissolved_oxygen": 7.1
+    },
+    {
+      "actual_wqi": 70.3,
+      "predicted_wqi": 60.6,
+      "bod": 1.4,
+      "dissolved_oxygen": 6.5
+    },
+    {
+      "actual_wqi": 78.8,
+      "predicted_wqi": 79.36,
+      "bod": 4.0,
+      "dissolved_oxygen": 6.2
+    },
+    {
+      "actual_wqi": 150.0,
+      "predicted_wqi": 147.77,
+      "bod": 27.5,
+      "dissolved_oxygen": 4.9
+    },
+    {
+      "actual_wqi": 62.3,
+      "predicted_wqi": 80.81,
+      "bod": 1.3,
+      "dissolved_oxygen": 6.5
+    },
+    {
+      "actual_wqi": 85.2,
+      "predicted_wqi": 76.36,
+      "bod": 0.9,
+      "dissolved_oxygen": 7.4
+    },
+    {
+      "actual_wqi": 74.3,
+      "predicted_wqi": 82.15,
+      "bod": 4.5,
+      "dissolved_oxygen": 5.6
+    },
+    {
+      "actual_wqi": 114.9,
+      "predicted_wqi": 127.17,
+      "bod": 16.4,
+      "dissolved_oxygen": 6.5
+    },
+    {
+      "actual_wqi": 39.5,
+      "predicted_wqi": 49.69,
+      "bod": 1.5,
+      "dissolved_oxygen": 7.2
+    },
+    {
+      "actual_wqi": 42.4,
+      "predicted_wqi": 49.32,
+      "bod": 0.53,
+      "dissolved_oxygen": 6.87
+    },
+    {
+      "actual_wqi": 42.5,
+      "predicted_wqi": 56.79,
+      "bod": 1.42,
+      "dissolved_oxygen": 7.35
+    },
+    {
+      "actual_wqi": 136.3,
+      "predicted_wqi": 141.34,
+      "bod": 16.0,
+      "dissolved_oxygen": 4.05
+    },
+    {
+      "actual_wqi": 54.3,
+      "predicted_wqi": 49.06,
+      "bod": 2.1,
+      "dissolved_oxygen": 7.6
+    },
+    {
+      "actual_wqi": 118.6,
+      "predicted_wqi": 134.27,
+      "bod": 10.3,
+      "dissolved_oxygen": 5.1
+    },
+    {
+      "actual_wqi": 46.4,
+      "predicted_wqi": 53.04,
+      "bod": 2.2,
+      "dissolved_oxygen": 7.1
+    },
+    {
+      "actual_wqi": 38.8,
+      "predicted_wqi": 43.37,
+      "bod": 1.8,
+      "dissolved_oxygen": 7.7
+    },
+    {
+      "actual_wqi": 103.6,
+      "predicted_wqi": 85.61,
+      "bod": 2.25,
+      "dissolved_oxygen": 7.5
+    },
+    {
+      "actual_wqi": 67.7,
+      "predicted_wqi": 78.26,
+      "bod": 1.0,
+      "dissolved_oxygen": 6.7
+    },
+    {
+      "actual_wqi": 147.7,
+      "predicted_wqi": 143.42,
+      "bod": 25.3,
+      "dissolved_oxygen": 4.7
+    },
+    {
+      "actual_wqi": 67.5,
+      "predicted_wqi": 67.89,
+      "bod": 2.5,
+      "dissolved_oxygen": 6.6
+    },
+    {
+      "actual_wqi": 42.1,
+      "predicted_wqi": 45.33,
+      "bod": 1.8,
+      "dissolved_oxygen": 7.1
+    },
+    {
+      "actual_wqi": 101.9,
+      "predicted_wqi": 83.64,
+      "bod": 1.8,
+      "dissolved_oxygen": 6.5
+    },
+    {
+      "actual_wqi": 62.4,
+      "predicted_wqi": 59.54,
+      "bod": 3.3,
+      "dissolved_oxygen": 6.9
+    },
+    {
+      "actual_wqi": 56.6,
+      "predicted_wqi": 60.4,
+      "bod": 3.2,
+      "dissolved_oxygen": 6.7
+    },
+    {
+      "actual_wqi": 78.6,
+      "predicted_wqi": 57.81,
+      "bod": 1.6,
+      "dissolved_oxygen": 6.9
+    },
+    {
+      "actual_wqi": 42.6,
+      "predicted_wqi": 48.77,
+      "bod": 1.6,
+      "dissolved_oxygen": 6.6
+    },
+    {
+      "actual_wqi": 69.3,
+      "predicted_wqi": 73.71,
+      "bod": 4.7,
+      "dissolved_oxygen": 6.6
+    },
+    {
+      "actual_wqi": 89.7,
+      "predicted_wqi": 86.59,
+      "bod": 1.3,
+      "dissolved_oxygen": 7.5
+    },
+    {
+      "actual_wqi": 71.7,
+      "predicted_wqi": 85.49,
+      "bod": 1.2,
+      "dissolved_oxygen": 6.5
+    },
+    {
+      "actual_wqi": 58.4,
+      "predicted_wqi": 63.2,
+      "bod": 3.5,
+      "dissolved_oxygen": 7.0
+    },
+    {
+      "actual_wqi": 60.0,
+      "predicted_wqi": 64.39,
+      "bod": 1.3,
+      "dissolved_oxygen": 5.3
+    },
+    {
+      "actual_wqi": 84.1,
+      "predicted_wqi": 64.83,
+      "bod": 1.4,
+      "dissolved_oxygen": 7.3
+    },
+    {
+      "actual_wqi": 34.6,
+      "predicted_wqi": 34.49,
+      "bod": 1.5,
+      "dissolved_oxygen": 7.8
+    },
+    {
+      "actual_wqi": 110.2,
+      "predicted_wqi": 110.89,
+      "bod": 5.7,
+      "dissolved_oxygen": 7.7
+    },
+    {
+      "actual_wqi": 74.2,
+      "predicted_wqi": 62.09,
+      "bod": 0.9,
+      "dissolved_oxygen": 7.2
+    },
+    {
+      "actual_wqi": 91.3,
+      "predicted_wqi": 88.93,
+      "bod": 1.65,
+      "dissolved_oxygen": 6.8
+    },
+    {
+      "actual_wqi": 138.1,
+      "predicted_wqi": 137.44,
+      "bod": 13.5,
+      "dissolved_oxygen": 5.3
+    },
+    {
+      "actual_wqi": 80.5,
+      "predicted_wqi": 73.97,
+      "bod": 1.3,
+      "dissolved_oxygen": 6.4
+    },
+    {
+      "actual_wqi": 99.4,
+      "predicted_wqi": 90.56,
+      "bod": 1.4,
+      "dissolved_oxygen": 5.7
+    },
+    {
+      "actual_wqi": 66.9,
+      "predicted_wqi": 82.11,
+      "bod": 4.2,
+      "dissolved_oxygen": 7.3
+    },
+    {
+      "actual_wqi": 53.4,
+      "predicted_wqi": 56.32,
+      "bod": 2.3,
+      "dissolved_oxygen": 7.3
+    },
+    {
+      "actual_wqi": 82.5,
+      "predicted_wqi": 91.41,
+      "bod": 1.7,
+      "dissolved_oxygen": 3.0
+    },
+    {
+      "actual_wqi": 33.4,
+      "predicted_wqi": 48.42,
+      "bod": 0.5,
+      "dissolved_oxygen": 6.9
+    },
+    {
+      "actual_wqi": 85.4,
+      "predicted_wqi": 67.79,
+      "bod": 2.1,
+      "dissolved_oxygen": 7.9
+    },
+    {
+      "actual_wqi": 56.7,
+      "predicted_wqi": 64.38,
+      "bod": 1.2,
+      "dissolved_oxygen": 6.7
+    },
+    {
+      "actual_wqi": 73.6,
+      "predicted_wqi": 53.55,
+      "bod": 0.5,
+      "dissolved_oxygen": 6.1
+    }
+  ]
+}

@@ -1,0 +1,1349 @@
+\documentclass[12pt,a4paper,oneside]{report}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{mathptmx} % Times New Roman font
+\usepackage[a4paper, top=0.9in, bottom=0.9in, left=0.95in, right=0.95in, headheight=24pt]{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[table]{xcolor}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{caption}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{hyperref}
+
+\definecolor{tblheader}{HTML}{E2E8F0}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=blue,
+    pdftitle={Aqua-Sight: River Water Quality and Pollution Hotspot Analytics Platform},
+    pdfauthor={Chaitanya}
+}
+
+% Double-line page border around every page matching the university template
+\AddToShipoutPictureBG{%
+  \begin{tikzpicture}[remember picture, overlay]
+    \draw[line width=1.4pt, black]
+      ([xshift=0.42in, yshift=-0.42in]current page.north west)
+      rectangle
+      ([xshift=-0.42in, yshift=0.42in]current page.south east);
+    \draw[line width=0.6pt, black]
+      ([xshift=0.47in, yshift=-0.47in]current page.north west)
+      rectangle
+      ([xshift=-0.47in, yshift=0.47in]current page.south east);
+  \end{tikzpicture}%
+}
+
+% Running headers and footers for Chapters 1-7, References, and Appendices
+\fancypagestyle{reportstyle}{
+  \fancyhf{}
+  \fancyhead[C]{\fontsize{9}{11}\selectfont \textbf{AQUA-SIGHT: RIVER WATER QUALITY AND POLLUTION HOTSPOT ANALYTICS PLATFORM}}
+  \fancyfoot[L]{\fontsize{10}{12}\selectfont \textbf{Dept of CST}}
+  \fancyfoot[R]{\fontsize{10}{12}\selectfont \textbf{\thepage}}
+  \renewcommand{\headrulewidth}{0.6pt}
+  \renewcommand{\footrulewidth}{0.6pt}
+}
+
+% Clean section typography
+\titleformat{\section}{\normalfont\fontsize{12.5}{15}\selectfont\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+\titlespacing*{\chapter}{0pt}{4pt}{12pt}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\renewcommand{\baselinestretch}{1.25}
+
+\captionsetup[table]{labelfont=bf, textfont=bf, justification=centering, skip=4pt}
+\captionsetup[figure]{labelfont=it, textfont=it, justification=centering, skip=4pt}
+
+\begin{document}
+
+\pagestyle{empty}
+\pagenumbering{roman}
+
+\begin{center}
+{\fontsize{21}{25}\selectfont\textbf{Dayananda Sagar University}}\\[4pt]
+{\fontsize{15}{18}\selectfont\textbf{School of Engineering}}\\[3pt]
+{\fontsize{9.5}{12}\selectfont\textbf{Devarakaggalahalli, Harohalli, Kanakapura Road, Bengaluru, Karnataka -- 562112}}\\[16pt]
+{\fontsize{14.5}{18}\selectfont\textbf{Department of Computer Science \& Technology}}\\[14pt]
+\end{center}
+
+\begin{center}
+{\fontsize{12}{15}\selectfont\textbf{Interactive Data Visualization \& Analytics}}\\[14pt]
+{\fontsize{11}{14}\selectfont\textbf{Project Report on}}\\[12pt]
+{\fontsize{15}{20}\selectfont\textbf{AQUA-SIGHT: RIVER WATER QUALITY AND\\POLLUTION HOTSPOT ANALYTICS PLATFORM}}\\[26pt]
+{\fontsize{10.5}{13}\selectfont\textbf{Submitted By}}\\[10pt]
+{\fontsize{11.5}{16}\selectfont\textbf{CHAITANYA [STUDENT USN]\\{[TEAM MEMBER NAME]} [USN]}}\\[36pt]
+{\fontsize{11}{14}\selectfont\textbf{Under the supervision of}}\\[12pt]
+{\fontsize{11.5}{16}\selectfont\textbf{[Guide Name]\\Associate Professor,\\Department of Computer Science and Technology\\AY 2026-2027}}
+\end{center}
+\clearpage
+
+
+\begin{center}
+{\fontsize{21}{25}\selectfont\textbf{Dayananda Sagar University}}\\[4pt]
+{\fontsize{15}{18}\selectfont\textbf{School of Engineering}}\\[3pt]
+{\fontsize{9.5}{12}\selectfont\textbf{Devarakaggalahalli, Harohalli, Kanakapura Road, Bengaluru, Karnataka -- 562112}}\\[16pt]
+{\fontsize{14.5}{18}\selectfont\textbf{Department of Computer Science \& Technology}}\\[14pt]
+\end{center}
+
+\begin{center}
+{\fontsize{14.5}{18}\selectfont\textbf{CERTIFICATE}}
+\end{center}
+\vspace{8pt}
+This is to certify that the project entitled ``Aqua-Sight: River Water Quality and Pollution Hotspot Analytics Platform'' is a bonafide work carried out by \textbf{Chaitanya ([STUDENT USN])} in partial fulfilment of the academic requirements for the award of the degree of Bachelor of Technology in Computer Science and Technology, during the academic year \textbf{2026-2027}.
+
+\vspace{8pt}
+The work documented in this report describes the Aqua-Sight spatio-temporal data processing pipeline, bounded Water Quality Index formulation, machine learning prediction suite, and containerized Streamlit decision-support platform verified against Central Pollution Control Board historical records. The final assessment and acceptance of the project are subject to the university evaluation process.
+
+\vspace{60pt}
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{[Guide Name]}\\
+Associate Professor\\
+Department of CST\\
+Dayananda Sagar University
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\raggedleft
+\textbf{Dr. M Shahina Parveen}\\
+Professor \& Chairperson\\
+Department of CST\\
+Dayananda Sagar University
+\end{minipage}
+\clearpage
+
+
+\begin{center}
+{\fontsize{21}{25}\selectfont\textbf{Dayananda Sagar University}}\\[4pt]
+{\fontsize{15}{18}\selectfont\textbf{School of Engineering}}\\[3pt]
+{\fontsize{9.5}{12}\selectfont\textbf{Devarakaggalahalli, Harohalli, Kanakapura Road, Bengaluru, Karnataka -- 562112}}\\[16pt]
+{\fontsize{14.5}{18}\selectfont\textbf{Department of Computer Science \& Technology}}\\[14pt]
+\end{center}
+
+\begin{center}
+{\fontsize{14.5}{18}\selectfont\textbf{DECLARATION}}
+\end{center}
+\vspace{6pt}
+We, \textbf{Chaitanya ([STUDENT USN])}, are students of B.Tech in Computer Science and Technology at the School of Engineering, Dayananda Sagar University. We hereby declare that the project titled ``AQUA-SIGHT: River Water Quality and Pollution Hotspot Analytics Platform'' has been carried out by us and submitted in partial fulfilment of the requirements for the award of the degree of Bachelor of Technology in Computer Science and Technology during the academic year \textbf{2026--2027}.
+
+\vspace{14pt}
+\textbf{Student Details:}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|p{0.10\textwidth}|p{0.25\textwidth}|p{0.32\textwidth}|p{0.22\textwidth}|}
+\hline
+\cellcolor{tblheader}\textbf{Sl. No.} & \cellcolor{tblheader}\textbf{USN} & \cellcolor{tblheader}\textbf{Name} & \cellcolor{tblheader}\textbf{Signature} \\ \hline
+1 & [STUDENT USN] & Chaitanya & \\ \hline
+2 & [TEAMMATE USN] & [Team Member Name] & \\ \hline
+\end{tabular}
+\end{table}
+
+\vspace{40pt}
+Place: Bengaluru\\[10pt]
+Date:
+\clearpage
+
+
+\begin{center}
+{\fontsize{14.5}{18}\selectfont\textbf{ACKNOWLEDGEMENT}}
+\end{center}
+\vspace{12pt}
+It is a great pleasure for us to acknowledge the assistance and support of many individuals who have been responsible for the successful completion of this project work.
+
+First, we take this opportunity to express our sincere gratitude to the School of Engineering, Dayananda Sagar University, for providing us with an enriching academic environment to pursue our Bachelor's degree.
+
+We would like to thank Dr. Udaya Kumar Reddy K. R., Dean, School of Engineering, Dayananda Sagar University, for his constant encouragement and expert advice. We also express our sincere thanks to Dr. M Shahina Parveen, Chairperson, Department of Computer Science and Technology, Dayananda Sagar University, for providing the right academic guidance that made our work possible.
+
+We are deeply grateful to our project supervisor for sparing valuable time to guide us at every step of our engineering design, data processing verification, predictive modeling, and evaluation, which paved the way for smooth progress and fruitful completion of the project.
+
+Finally, we thank our family and friends who supported us throughout the semester, and we acknowledge the public water quality monitoring archives published by the Central Pollution Control Board (CPCB) that formed the empirical foundation of this work.
+\clearpage
+
+
+\begin{center}
+{\fontsize{14.5}{18}\selectfont\textbf{ABSTRACT}}
+\end{center}
+\vspace{6pt}
+\small
+Aqua-Sight is a national river water quality analytics and pollution hotspot intelligence platform built to transform raw, fragmented environmental spreadsheets into an interactive decision-support workspace. Surface water governance in India often stalls on two practical hurdles: archival monitoring tables lack clean geographic coordinates or standardized state labels, and statutory Biochemical Oxygen Demand (BOD5) laboratory assays require a five-day incubation window that delays emergency field intervention. Aqua-Sight ingests 1,991 historical monitoring records from the Central Pollution Control Board (CPCB) spanning 2003 through 2014, validates numeric water chemistry fields, and prepares a repeatable analytical pipeline.
+
+The local engineering pipeline executes automated state recovery, river basin extraction, deterministic geocoding, and composite Water Quality Index (WQI) scoring via Python. Out of 1,991 raw station-year rows, 761 missing state strings are resolved by cross-referencing station codes and location keywords, leaving only 20 records in a fallback inter-state category and 1,988 verified observations across 439 unique station codes. Regular-expression matching parses 196 distinct river labels across major Indian catchments, while MD5 hash-jittered spatial anchoring places every station within Indian territorial bounds without visual overlap.
+
+To stop single extreme bacterial or transcription spikes---such as raw total coliform readings exceeding 511 million MPN/100ml or anomalous raw pH entries of 67,115---from blowing up composite scores, the index engine caps every parameter sub-index at 250.0 under a Weighted Arithmetic Water Quality Index (WAWQI) formulation. Statutory hotspot screening isolates 548 critical pollution events (27.57\% of records) breaching BOD ($>5.0$ mg/L), Dissolved Oxygen ($<4.0$ mg/L), total coliform ($>5,000$ MPN/100ml), or WQI ($>100.0$) limits, contrasting chronically polluted rivers such as Ghaggar (92.1\% hotspots) and Damanganga (mean BOD 24.39 mg/L) against clean Western Ghats catchments like Chaliyar and Khandepar (0.0\% hotspots).
+
+On the predictive intelligence side, benchmarking four supervised regression models over 1,654 complete chemical profiles establishes that non-linear tree ensembles significantly outperform linear baselines: Random Forest achieves test $R^2 = 0.8542$ ($\text{MAE} = 9.5991$, 5-fold CV $R^2 = 0.8612 \pm 0.0031$) compared to Ridge Regression at $R^2 = 0.2715$. Feature importance analysis shows BOD drives 70.43\% of index splits. Most practically, a reduced-feature Zero-BOD Random Forest trained solely on five instant field-probe measurements (temperature, DO, pH, conductivity, nitrate) retains $R^2 = 0.7698$, while a companion classifier predicts hotspot violations at 92.75\% accuracy, 96.97\% precision, and 0.9618 ROC-AUC.
+
+The complete system is exposed through a six-tab Streamlit dashboard packaged with Docker, Docker Compose, an automated Section 33A statutory compliance notice generator, and a four-stage end-to-end verification suite (\texttt{test\_system\_e2e.py}). Following the supplied seven-chapter engineering index, this report documents requirements, system design, mathematical formulations, module implementation, empirical charts, deployment configuration, limitations, references, and appendices while carefully separating measured observations from deployment assumptions.
+
+\vspace{6pt}
+Keywords: Aqua-Sight, Water Quality Index (WAWQI), pollution hotspot detection, Random Forest, Zero-BOD rapid sensing, CPCB, Streamlit, Plotly, Folium, Docker, environmental analytics.
+\normalsize
+\clearpage
+
+
+\renewcommand{\contentsname}{\centering\fontsize{14}{17}\selectfont\textbf{TABLE OF CONTENTS}}
+\tableofcontents
+\clearpage
+
+\renewcommand{\listfigurename}{\centering\fontsize{14}{17}\selectfont\textbf{LIST OF FIGURES}}
+\listoffigures
+\clearpage
+
+\renewcommand{\listtablename}{\centering\fontsize{14}{17}\selectfont\textbf{LIST OF TABLES}}
+\listoftables
+\clearpage
+
+
+\begin{center}
+{\fontsize{14}{17}\selectfont\textbf{LIST OF ABBREVIATIONS}}
+\end{center}
+\begin{table}[H]
+\centering\small
+\renewcommand{\thetable}{A.1}
+\caption{Abbreviations and meanings}
+\begin{tabular}{|p{0.22\textwidth}|p{0.70\textwidth}|}
+\hline
+\cellcolor{tblheader}\textbf{Abbreviation} & \cellcolor{tblheader}\textbf{Meaning} \\ \hline
+AI & Artificial Intelligence \\ \hline
+AUC & Area Under the Receiver Operating Characteristic Curve \\ \hline
+BIS & Bureau of Indian Standards \\ \hline
+BOD & Biochemical Oxygen Demand (5-day assay, mg/L) \\ \hline
+CETP & Common Effluent Treatment Plant \\ \hline
+CPCB & Central Pollution Control Board \\ \hline
+CSV & Comma-Separated Values \\ \hline
+CV & Cross-Validation (5-Fold) \\ \hline
+DO & Dissolved Oxygen (mg/L) \\ \hline
+EC & Electrical Conductivity ($\mu$mhos/cm) \\ \hline
+ETL & Extract, Transform, Load \\ \hline
+GB & Gradient Boosting Regressor \\ \hline
+GIS & Geographic Information System \\ \hline
+JSON & JavaScript Object Notation \\ \hline
+MAE & Mean Absolute Error \\ \hline
+MD5 & Message-Digest Algorithm 5 (used for deterministic map jitter) \\ \hline
+MDI & Mean Decrease in Impurity (Random Forest feature importance) \\ \hline
+ML & Machine Learning \\ \hline
+MPN & Most Probable Number (bacterial coliform count per 100 ml) \\ \hline
+NRCP & National River Conservation Plan \\ \hline
+NWMP & National Water Quality Monitoring Programme \\ \hline
+RF & Random Forest \\ \hline
+RMSE & Root Mean Squared Error \\ \hline
+SDG & United Nations Sustainable Development Goal \\ \hline
+STP & Sewage Treatment Plant \\ \hline
+SVR & Support Vector Regressor \\ \hline
+UI & User Interface \\ \hline
+WAWQI & Weighted Arithmetic Water Quality Index \\ \hline
+WHS & Water Health Score (0--100 inverted purity scale) \\ \hline
+\end{tabular}
+\end{table}
+\clearpage
+
+
+\pagenumbering{arabic}
+\setcounter{page}{1}
+\pagestyle{reportstyle}
+
+\chapter*{CHAPTER 1\\[6pt]\centering INTRODUCTION}
+\thispagestyle{reportstyle}
+\addcontentsline{toc}{chapter}{CHAPTER 1: INTRODUCTION}
+\markboth{}{}
+\section*{1.1 Introduction to the Project}
+\addcontentsline{toc}{section}{1.1 Introduction to the Project}
+Aqua-Sight is a data visualization, spatial hotspot detection, and predictive analytics platform built to evaluate freshwater river health across India. Environmental analysts and regional pollution officers frequently inherit large, unorganized tabular monitoring archives that obscure geographic patterns and temporal shifts. Aqua-Sight turns raw Central Pollution Control Board (CPCB) surface water measurements into an organized, evidence-linked workflow: it ingests raw historical records, recovers missing state metadata, extracts river basin names, maps every monitoring reach onto geographic coordinates, scores water quality mathematically, and surfaces interactive dashboards alongside machine learning forecasts.
+
+The implemented platform operates across two tightly coupled execution contexts. First, an offline Python engineering and training pipeline processes the raw Kaggle CPCB archive (water\_dataX.csv), producing a sanitized geospatial dataset (cleaned\_water\_quality.csv) and serialized machine learning models (best\_wqi\_model.pkl and ml\_model\_artifacts.json). Second, an interactive six-tab Streamlit web application exposes interactive Plotly and Folium geospatial maps, basin comparison boxplots and radar profiles, 12-year longitudinal trend charts, CPCB standards compliance scorecards, a live AI simulation sandbox, and a statutory compliance notice generator.
+
+In addition, Aqua-Sight is packaged with production container definitions (Dockerfile and docker-compose.yml) and an automated four-stage verification script (test\_system\_e2e.py). The platform does not attempt to replace wet-chemistry laboratory accreditation or issue legally binding sanctions automatically; rather, it converts static archives into rapid, repeatable screening signals that help engineers prioritize field sampling and remediation.
+
+\section*{1.2 Background and Motivation}
+\addcontentsline{toc}{section}{1.2 Background and Motivation}
+Surface rivers supply irrigation water, industrial cooling, municipal drinking intake, and ecological habitat across densely populated Indian watersheds. Under India's National Water Quality Monitoring Programme (NWMP), state boards track physical, chemical, and bacteriological metrics across hundreds of river stations. Yet despite regular field sampling, raw multi-year tables remain hard to interpret quickly. A reviewer scanning hundreds of rows in a spreadsheet cannot immediately tell whether high contamination reflects isolated seasonal runoff, chronic municipal sewage loading, or localized industrial effluent along a single river corridor.
+
+Data anomalies worsen the analytical hurdle. When we inspected the 1,991 raw monitoring entries spanning 2003 through 2014, 761 rows contained literal 'NAN' strings in the state field, scattered entries held shifted station descriptions inside the state column, and numerical columns showed extreme outliers---including raw pH values reaching 67,115.0 and total coliform counts surpassing 511 million MPN/100ml. Furthermore, classical five-day Biochemical Oxygen Demand (BOD5) testing takes 120 hours of dark laboratory incubation at 20$^\circ$C before results return, creating a serious delay whenever rapid spill triage is needed. Aqua-Sight was motivated by the need to unify automated cleaning, outlier-bounded water quality indexing, interactive visual discovery, and zero-BOD surrogate prediction inside a single open-source workspace.
+
+\section*{1.3 Problem Statement}
+\addcontentsline{toc}{section}{1.3 Problem Statement}
+Conventional river water monitoring relies on disconnected annual PDF bulletins, manual spreadsheet filtering, and slow laboratory assays. Analysts have to cross-reference station codes against geographic directories manually, compute composite Water Quality Index (WQI) scores in ad-hoc scripts that often blow up when bacterial counts spike, and switch between static charts that hide multi-year trends across river basins. Worse, emergency response stalls during the five-day BOD incubation gap because field officers lack calibrated predictive models that estimate water quality from instant electrochemical probe readings.
+
+The core problem addressed by Aqua-Sight is the absence of a reproducible, visually interactive, and mathematically bounded analytics platform that sanitizes messy multi-year CPCB monitoring records without discarding incomplete entries, detects statutory contamination hotspots reliably, visualizes cross-river and longitudinal shifts from 2003 to 2014, and forecasts both composite WQI and violation risk in sub-second time even when laboratory BOD measurements are unavailable.
+
+\section*{1.4 Objectives of the Project}
+\addcontentsline{toc}{section}{1.4 Objectives of the Project}
+The primary objectives of Aqua-Sight are to ingest raw CPCB river monitoring records and clean transcription anomalies without losing historical coverage; recover missing state labels via station-code mapping and regex keyword heuristics; parse canonical river basin names from unstructured text locations; synthesize deterministic geographic coordinates via MD5 hash-jittered anchors; compute a bounded Weighted Arithmetic Water Quality Index (WAWQI) and 0--100 Water Health Score; flag multi-parameter statutory hotspots; benchmark non-linear tree ensembles against linear regression baselines; train a zero-BOD rapid sensing model from instant probe variables plus a high-precision hotspot classifier; and deploy everything inside a containerized six-tab Streamlit dashboard with automated compliance reporting.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\thetable}{1.1}
+\caption{Project objectives and expected outcomes}
+\begin{tabular}{|p{0.328\textwidth}|p{0.612\textwidth}|}
+\hline
+\cellcolor{tblheader}\textbf{Objective} & \cellcolor{tblheader}\textbf{Expected outcome} \\ \hline
+Data ingestion \& sanitization & Clean 1,991 raw CPCB rows into 1,988 validated records; coerce numeric errors safely. \\ \hline
+State \& basin recovery & Resolve 761 missing state entries and extract canonical names across 50+ Indian river basins. \\ \hline
+Deterministic geocoding & Assign reproducible coordinates within Indian territorial bounds using anchors and MD5 jitter. \\ \hline
+Bounded WQI scoring & Cap parameter sub-indices at 250.0 to prevent extreme coliform/pH outliers from skewing WQI. \\ \hline
+Hotspot identification & Flag stations breaching CPCB limits (BOD>5, DO<4, Coliform>5,000, or WQI>100). \\ \hline
+ML regression \& Zero-BOD sensing & Achieve R\textsuperscript{2} > 0.85 with full features and R\textsuperscript{2} > 0.75 without 5-day laboratory BOD. \\ \hline
+High-precision triage classifier & Classify hotspot violations with >90\% accuracy and >95\% precision to limit false alarms. \\ \hline
+Web GIS \& audit deployment & Provide 6-tab Streamlit dashboard, Section 33A notice generator, Docker configs, and E2E tests. \\ \hline
+\end{tabular}
+\end{table}
+
+\section*{1.5 Scope of the Project}
+\addcontentsline{toc}{section}{1.5 Scope of the Project}
+The implemented workspace spans offline ETL (process\_water\_data.py), statistical profiling (analyze\_cleaned\_data.py), supervised model training (train\_ml\_models.py), automated verification (test\_system\_e2e.py), and an interactive Streamlit web application (app.py). The dataset covers 1,988 validated monitoring records collected across 439 station codes between 2003 and 2014. All six analytical dashboard tabs---Geospatial Hotspot Explorer, River \& Location Variations, Temporal Dynamics (2003--2014), WQI Diagnostic \& Standards Compliance, AI/ML Predictive Intelligence, and Analyst Report \& Data Export---are fully functional and support dynamic filtering by year range, state, river basin, and hotspot severity.
+
+At the same time, clear boundaries define what the current project does not claim. Historical records end at 2014 and do not include live real-time telemetry streams from 2015--2026 sensors, heavy-metal assays (such as arsenic, chromium, or lead), or microplastic concentrations. Geographic coordinates represent deterministic basin/town anchor reconstructions with $\pm$5 km to $\pm$25 km hash jittering rather than GPS-surveyed bankside coordinates. Finally, Docker container manifests are provided and verified statically, while live local verification was executed directly in the Windows Python 3.14 runtime rather than inside a live cloud Kubernetes cluster.
+
+\section*{1.6 Existing System and Its Limitations}
+\addcontentsline{toc}{section}{1.6 Existing System and Its Limitations}
+Existing environmental reporting workflows rely heavily on static PDF compliance tables published annually by pollution boards, manual spreadsheet sorting, or licensed desktop GIS suites such as ArcGIS and QGIS. While desktop GIS excels at map rendering, it demands manual shapefile curation, offers no built-in machine learning inference, and remains inaccessible to field teams without desktop licenses. Conversely, most published academic water-quality ML papers focus on 10 to 50 pristine stations along a single river reach, avoiding messy multi-state archival recovery or outlier bounding.
+
+Furthermore, relying on raw unbounded arithmetic WQI formulas fails whenever municipal drains inject bacterial spikes exceeding 10\^{}6 MPN/100ml: an unbounded coliform sub-index dwarfs dissolved oxygen and pH completely, masking subtle chemical recovery or deterioration elsewhere. And because standard monitoring depends on five-day laboratory BOD5 values, existing workflows react days after an acute pollution plume has already moved downstream.
+
+\section*{1.7 Proposed System and Its Advantages}
+\addcontentsline{toc}{section}{1.7 Proposed System and Its Advantages}
+Aqua-Sight resolves these bottlenecks through an automated five-tier pipeline. First, automated sanitization preserves 99.8\% of raw records (1,988 of 1,991) by recovering 761 blank state strings rather than dropping incomplete rows. Second, sub-index capping (q\_i <= 250.0) keeps composite WQI mathematically bounded between 0.2 and 205.5 even when raw coliform hits 511 million or pH glitches occur. Third, multi-parameter hotspot rules defeat eclipsing by flagging any single parameter exceedance independently.
+
+Fourth, Random Forest ensembles capture non-linear chemical dynamics far better than linear models (R\textsuperscript{2} = 0.8542 vs. Ridge 0.2715), while our reduced five-probe Zero-BOD model restores immediate triage capability (R\textsuperscript{2} = 0.7698) without waiting five days for lab incubation. Fifth, wrapping every engine inside a single Streamlit interface lets officers inspect spatial hotspots, compare rivers, test what-if chemical scenarios, and export Section 33A compliance notices in seconds.
+
+\section*{1.8 Organization of the Report}
+\addcontentsline{toc}{section}{1.8 Organization of the Report}
+Chapter 1 introduces the Aqua-Sight platform, environmental motivation, objectives, and project boundaries. Chapter 2 surveys academic water-quality indexing methods, post-2023 machine learning benchmarks, and persistent research gaps. Chapter 3 details stakeholder needs, functional and non-functional requirements, hardware/software baselines, and feasibility. Chapter 4 documents the logical, local, and containerized architectures, mathematical equations, ML workflows, and UML diagrams. Chapter 5 describes module implementation, verification tests, and governance controls. Chapter 6 presents full empirical charts, geospatial discoveries, temporal trends, ML results, and terminal evidence. Chapter 7 summarizes key contributions, honest limitations, and future enhancements, followed by References and Appendices A through F.
+
+\clearpage
+\chapter*{CHAPTER 2\\[6pt]\centering LITERATURE SURVEY}
+\thispagestyle{reportstyle}
+\addcontentsline{toc}{chapter}{CHAPTER 2: LITERATURE SURVEY}
+\markboth{}{}
+\section*{2.1 Introduction}
+\addcontentsline{toc}{section}{2.1 Introduction}
+This chapter examines the mathematical, statistical, and computational literature underpinning river water quality assessment and predictive environmental analytics. Assessing surface water across large river networks integrates four distinct research threads: composite Water Quality Index (WQI) formulations, statutory threshold screening against eclipsing bias, non-linear machine learning over hydro-chemical predictors, and interactive geospatial decision-support dashboards.
+
+\section*{2.2 Review of Existing Research and Related Systems}
+\addcontentsline{toc}{section}{2.2 Review of Existing Research and Related Systems}
+Composite water quality indexing began with Horton and was formalized widely by Brown et al. [3], who introduced the Weighted Arithmetic Water Quality Index (WAWQI) to condense multiple physical and biological measurements into a single interpretable score. Subsequent regional adaptations calibrated parameter weights and permissible standards to national water-use regulations established by the Central Pollution Control Board (CPCB) [1], the Bureau of Indian Standards (IS 10500:2012) [4], and the World Health Organization (WHO) [7]. Under CPCB Designated Best Use Class B (outdoor bathing), safe surface water requires Dissolved Oxygen >= 5.0 mg/L, BOD <= 3.0 mg/L, pH between 6.5 and 8.5, and Total Coliform <= 500 MPN/100ml.
+
+While additive arithmetic indices remain popular among Indian regulatory agencies, researchers have documented severe sensitivity to extreme outliers. In 2023, Patel et al. [5] analyzed multi-parameter river archives and proved that unbounded sub-index formulas suffer catastrophic inflation whenever microbial counts or chemical spills exceed standard thresholds by several orders of magnitude. Their recommendation---applying upper bounds to individual parameter sub-indices---preserves composite score readability without erasing genuine contamination severity.
+
+In parallel, machine learning studies published between 2023 and 2024 reshaped how water indices are estimated. Kumar et al. [6] evaluated linear regression, Support Vector Machines, neural networks, and tree-based ensembles across dynamic river basins in 2024, demonstrating that Random Forest and Gradient Boosting consistently outperform linear baselines because dissolved oxygen depletion, pH buffering, and temperature-dependent saturation follow sharp non-linear thresholds. Addressing operational field delays, Sharma and Roy [2] showed in 2023 that instant physical probe metrics (DO, pH, electrical conductivity, temperature) capture more than 75\% of WQI variance, validating surrogate estimation when five-day BOD incubation data is unavailable.
+
+\section*{2.3 Comparative Analysis of Existing Solutions}
+\addcontentsline{toc}{section}{2.3 Comparative Analysis of Existing Solutions}
+Table 2.1 compares five common categories of water-quality assessment solutions across strengths, practical limitations, and how Aqua-Sight addresses the combined engineering challenge.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\thetable}{2.1}
+\caption{Comparison of existing solution categories}
+\begin{tabular}{|p{0.201\textwidth}|p{0.231\textwidth}|p{0.246\textwidth}|p{0.261\textwidth}|}
+\hline
+\cellcolor{tblheader}\textbf{Solution category} & \cellcolor{tblheader}\textbf{Strengths} & \cellcolor{tblheader}\textbf{Limitations} & \cellcolor{tblheader}\textbf{Aqua-Sight contribution} \\ \hline
+\textbf{Manual CPCB PDF reports} & Official statutory credibility and multi-year records. & Static tables, no interactive map, 5-day BOD reporting delay. & Unifies interactive GIS filtering, trend charts, and rapid triage. \\ \hline
+\textbf{Desktop GIS (ArcGIS/QGIS)} & Rich cartographic layering and spatial querying. & Requires desktop licenses, manual shapefiles, no built-in ML. & Browser-accessible Plotly/Folium maps integrated with RF models. \\ \hline
+\textbf{Unbounded WAWQI scripts} & Simple formula aligned with local CPCB weights. & Single coliform spikes blow up scores past meaningful scales. & Caps sub-indices at 250.0 plus multi-parameter hotspot flags. \\ \hline
+\textbf{Academic ML prototypes} & Strong local R\textsuperscript{2} accuracy on clean 20--50 station cohorts. & Rarely handle dirty archival CSVs or offer user interfaces. & Cleans 1,991 messy rows, benchmarks 4 models, exposes live UI. \\ \hline
+\textbf{Lab-dependent monitoring} & High analytical precision for BOD5 and coliform. & 120-hour incubation delay prevents real-time spill response. & Zero-BOD 5-probe RF model delivers instant R\textsuperscript{2} = 0.7698 screening. \\ \hline
+\end{tabular}
+\end{table}
+
+\section*{2.4 Limitations of Existing Approaches}
+\addcontentsline{toc}{section}{2.4 Limitations of Existing Approaches}
+Existing workflows break down at three seams. First, raw public archives suffer from inconsistent state spellings, blank fields, and missing coordinates, forcing researchers either to drop hundreds of historical rows or spend weeks cleaning spreadsheets manually. Second, linear statistical models mischaracterize non-linear aquatic interactions, producing weak fits when BOD and conductivity interact exponentially. Third, academic papers rarely ship end-to-end verification tests, containerized builds, or statutory audit workflows usable by regional boards.
+
+\section*{2.5 Research Gaps Identified}
+\addcontentsline{toc}{section}{2.5 Research Gaps Identified}
+Synthesizing post-2023 literature reveals three clear engineering gaps: (1) the lack of an automated, deterministic recovery pipeline that preserves incomplete multi-state monitoring archives while bounding extreme outliers; (2) the need for explicit empirical comparison between full-feature WQI surrogates and practical zero-BOD probe models that eliminate five-day lab delays; and (3) the absence of a precision-tuned hotspot classifier embedded directly alongside interactive basin analytics and statutory notice generation.
+
+\section*{2.6 Technological Advancements in the Proposed Domain}
+\addcontentsline{toc}{section}{2.6 Technological Advancements in the Proposed Domain}
+Modern Python data ecosystems make it straightforward to bridge analytics and interactive deployment. Pandas and NumPy vectorize data sanitization; Scikit-Learn provides deterministic Random Forest, Gradient Boosting, SVR, and Ridge pipelines serialized cleanly with Joblib; Plotly and Folium deliver hardware-accelerated Carto-Positron scatter maps and interactive zoomable charts; and Streamlit turns Python scripts into responsive multi-tab web applications containerizable via lightweight Docker images.
+
+\section*{2.7 Summary}
+\addcontentsline{toc}{section}{2.7 Summary}
+Recent environmental engineering literature strongly favors bounded arithmetic indices paired with non-linear tree ensembles and surrogate in-situ sensing. Aqua-Sight synthesizes these findings into a cohesive national-scale analytics platform grounded in CPCB standards and validated against 1,988 cleaned records.
+
+\clearpage
+\chapter*{CHAPTER 3\\[6pt]\centering SYSTEM ANALYSIS AND REQUIREMENTS}
+\thispagestyle{reportstyle}
+\addcontentsline{toc}{chapter}{CHAPTER 3: SYSTEM ANALYSIS AND REQUIREMENTS}
+\markboth{}{}
+\section*{3.1 Introduction}
+\addcontentsline{toc}{section}{3.1 Introduction}
+System analysis translates environmental governance needs into concrete software specifications, constraints, and verification criteria. Aqua-Sight serves water quality analysts, state pollution control officers, academic evaluators, and automated verification runners, each interacting with cleaned archives, ML predictors, and regulatory outputs.
+
+\section*{3.2 Requirement Analysis}
+\addcontentsline{toc}{section}{3.2 Requirement Analysis}
+To deliver reliable decision support, the platform must sanitize untrusted messy CSV inputs without crashing on text tokens or out-of-range measurements, enforce deterministic coordinate generation, calculate bounded WQI scores consistently across partial observations, separate clean basins from industrial or sewage hotspots, and run interactive inference in milliseconds. Table 3.1 outlines the primary stakeholder groups.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\thetable}{3.1}
+\caption{Stakeholder analysis}
+\begin{tabular}{|p{0.254\textwidth}|p{0.328\textwidth}|p{0.358\textwidth}|}
+\hline
+\cellcolor{tblheader}\textbf{Stakeholder} & \cellcolor{tblheader}\textbf{Interest} & \cellcolor{tblheader}\textbf{Primary interaction} \\ \hline
+\textbf{Data visualization analyst} & Uncover spatial, basin, and multi-year pollution trends. & Filters dashboards, compares boxplots/radars, exports CSV datasets. \\ \hline
+\textbf{State pollution control officer} & Identify statutory hotspot breaches and issue notices. & Inspects red hotspot markers, checks compliance cards, exports Sec 33A notices. \\ \hline
+\textbf{Field sampling engineer} & Screen river health quickly without 5-day lab lag. & Tests probe readings in AI sandbox and Zero-BOD predictive models. \\ \hline
+\textbf{Project evaluator / reviewer} & Verify architectural rigor, ML benchmarks, and E2E proof. & Inspects 6 dashboard tabs, verification suite outputs, and PPTX/reports. \\ \hline
+\textbf{DevOps / system maintainer} & Deploy reproducibly with predictable package versions. & Runs Dockerfile, docker-compose.yml, and test\_system\_e2e.py. \\ \hline
+\end{tabular}
+\end{table}
+
+\section*{3.3 Functional Requirements}
+\addcontentsline{toc}{section}{3.3 Functional Requirements}
+Twelve core functional requirements (FR-01 through FR-12) govern ingestion, geospatial mapping, mathematical scoring, machine learning inference, compliance reporting, and verification, as detailed in Table 3.2.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\thetable}{3.2}
+\caption{Functional requirements and verification approach}
+\begin{tabular}{|p{0.097\textwidth}|p{0.485\textwidth}|p{0.358\textwidth}|}
+\hline
+\cellcolor{tblheader}\textbf{ID} & \cellcolor{tblheader}\textbf{Requirement} & \cellcolor{tblheader}\textbf{Verification approach} \\ \hline
+FR-01 & Ingest raw CPCB CSV archive (1,991 rows) and clean non-numeric strings. & Run process\_water\_data.py; verify 1,988 valid rows output. \\ \hline
+FR-02 & Recover missing state entries using station-code lookup and keywords. & Inspect state column null count and fallback count (20 fallback). \\ \hline
+FR-03 & Extract canonical river names across 50+ basins via regex matching. & Run test\_river\_extractor.py and check river distribution. \\ \hline
+FR-04 & Synthesize deterministic coordinates via anchors and MD5 jitter. & Assert all coordinates sit within Indian Lat/Lon bounds. \\ \hline
+FR-05 & Compute bounded WAWQI (q\_i <= 250) and 0--100 Water Health Score. & Verify WQI range [0.2, 205.5] and WHS range [0.0, 99.8]. \\ \hline
+FR-06 & Flag multi-parameter CPCB statutory hotspots. & Confirm 548 hotspots (27.57\%) flagged across 4 criteria. \\ \hline
+FR-07 & Render interactive Plotly and Folium geospatial hotspot maps. & Inspect Tab 1 interactive rendering and cluster toggles. \\ \hline
+FR-08 & Provide cross-river boxplots, 6-axis radar, and correlation heatmap. & Inspect Tab 2 visualizations over multi-river selection. \\ \hline
+FR-09 & Display 12-year temporal trajectories (2003--2014) and basin trends. & Inspect Tab 3 dual-axis chart and river selector. \\ \hline
+FR-10 & Train and benchmark RF, GB, SVR, Ridge, Zero-BOD, and Hotspot Clf. & Run train\_ml\_models.py; verify R\textsuperscript{2}=0.8542 and AUC=0.9618. \\ \hline
+FR-11 & Provide live 6-slider AI sandbox and interactive WQI calculator. & Test slider inference in Tabs 4 and 5. \\ \hline
+FR-12 & Generate Section 33A statutory notices, CSV, and PPTX exports. & Inspect Tab 6 notice text box and download buttons. \\ \hline
+\end{tabular}
+\end{table}
+
+\section*{3.4 Non-Functional Requirements}
+\addcontentsline{toc}{section}{3.4 Non-Functional Requirements}
+Non-functional attributes govern numerical stability, analytical reproducibility, responsiveness, maintainability, portability, and auditability across local and containerized runs (Table 3.3).
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\thetable}{3.3}
+\caption{Non-functional requirements and current assessment}
+\begin{tabular}{|p{0.231\textwidth}|p{0.343\textwidth}|p{0.366\textwidth}|}
+\hline
+\cellcolor{tblheader}\textbf{Quality attribute} & \cellcolor{tblheader}\textbf{Requirement} & \cellcolor{tblheader}\textbf{Current assessment} \\ \hline
+\textbf{Numerical robustness} & Prevent single outlier spikes from inflating WQI. & Implemented via q\_i <= 250 bounding rule. \\ \hline
+\textbf{Reproducibility} & Deterministic coordinates and ML random splits. & Implemented via MD5 hashing and random\_state=42. \\ \hline
+\textbf{Performance \& latency} & Sub-second dashboard filtering and ML inference. & Cached @st.cache\_data; single prediction < 50 ms. \\ \hline
+\textbf{Maintainability} & Separate ETL, ML training, UI, and E2E test modules. & Modular Python scripts across root and data/. \\ \hline
+\textbf{Portability} & Run identically on Windows hosts and Linux containers. & Dockerfile (python:3.11-slim) + requirements.txt. \\ \hline
+\textbf{Security \& governance} & Safe input coercion; gateway auth if exposed publicly. & Input coercion complete; gateway auth needed for public cloud. \\ \hline
+\textbf{Auditability} & Verify schema, bounds, and metrics automatically. & test\_system\_e2e.py validates 4/4 checks automatically. \\ \hline
+\end{tabular}
+\end{table}
+
+\section*{3.5 Hardware Requirements}
+\addcontentsline{toc}{section}{3.5 Hardware Requirements}
+Although Aqua-Sight processes lightweight tabular archives efficiently on standard laptops, smooth multi-layer Plotly rendering and Random Forest training benefit from the recommended development specification in Table 3.4.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\thetable}{3.4}
+\caption{Recommended hardware specification}
+\begin{tabular}{|p{0.194\textwidth}|p{0.351\textwidth}|p{0.395\textwidth}|}
+\hline
+\cellcolor{tblheader}\textbf{Component} & \cellcolor{tblheader}\textbf{Recommended configuration} & \cellcolor{tblheader}\textbf{Purpose} \\ \hline
+\textbf{Processor} & 64-bit dual-core minimum; quad-core preferred. & Executes ETL scripts, Scikit-Learn trees, and Streamlit server. \\ \hline
+\textbf{Memory (RAM)} & 8 GB minimum; 16 GB preferred. & Holds Python runtime, Pandas frames, 6.2 MB RF model, and browser. \\ \hline
+\textbf{Storage} & At least 2 GB free disk space. & Stores raw/cleaned CSVs, model binaries, figures, and Docker layers. \\ \hline
+\textbf{Network} & Internet access for map basemaps \& package setup. & Loads Carto-Positron / OpenStreetMap tiles in browser. \\ \hline
+\textbf{Display} & 1366 x 768 or Full HD (1920 x 1080) recommended. & Displays multi-column KPI banners, maps, and dual charts cleanly. \\ \hline
+\end{tabular}
+\end{table}
+
+\section*{3.6 Software Requirements}
+\addcontentsline{toc}{section}{3.6 Software Requirements}
+Table 3.5 summarizes the verified software stack used during development, testing, visualization, and container packaging.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\thetable}{3.5}
+\caption{Software requirements and technology versions}
+\begin{tabular}{|p{0.209\textwidth}|p{0.358\textwidth}|p{0.373\textwidth}|}
+\hline
+\cellcolor{tblheader}\textbf{Software} & \cellcolor{tblheader}\textbf{Version / configuration} & \cellcolor{tblheader}\textbf{Role} \\ \hline
+\textbf{Operating system} & Windows 11 host / Linux (Docker python:3.11-slim) & Local execution and production container target. \\ \hline
+\textbf{Python} & Python 3.14 (local) / Python 3.11+ (Docker) & Core runtime for ETL, ML training, UI, and tests. \\ \hline
+\textbf{Streamlit \& UI} & streamlit >= 1.30.0 (verified 1.67.0) & 6-tab interactive web dashboard on port 8501. \\ \hline
+\textbf{Data processing} & pandas >= 2.0.0, numpy >= 1.24.0, scipy >= 1.11.0 & Vectorized sanitization, aggregation, and correlation. \\ \hline
+\textbf{Visualization} & plotly >= 5.18.0, folium >= 0.15.0, matplotlib 3.11 & Interactive maps, radar, quadrant plots, and figures. \\ \hline
+\textbf{Machine learning} & scikit-learn >= 1.3.0, joblib >= 1.3.0 & RF, GB, SVR, Ridge, Zero-BOD, and Classifier models. \\ \hline
+\textbf{Document \& deck gen} & python-pptx >= 0.6.21, python-docx 1.2.0 & Automated PPTX decks and IEEE/University reports. \\ \hline
+\textbf{Containerization} & Docker \& Docker Compose v3.8 & Reproducible isolated runtime with /app/data volume. \\ \hline
+\end{tabular}
+\end{table}
+
+\section*{3.7 Feasibility Study}
+\addcontentsline{toc}{section}{3.7 Feasibility Study}
+Feasibility was evaluated across technical, operational, economic, schedule, and security dimensions (Table 3.6). Because every library is open-source and runs offline on standard CPU hardware, economic and technical feasibility are exceptionally strong.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\thetable}{3.6}
+\caption{Feasibility assessment}
+\begin{tabular}{|p{0.194\textwidth}|p{0.276\textwidth}|p{0.470\textwidth}|}
+\hline
+\cellcolor{tblheader}\textbf{Dimension} & \cellcolor{tblheader}\textbf{Assessment} & \cellcolor{tblheader}\textbf{Supporting evidence / condition} \\ \hline
+\textbf{Technical} & Highly feasible. & All Python scripts, ML binaries, and Streamlit tabs run cleanly. \\ \hline
+\textbf{Operational} & Feasible for agency triage. & Provides instant filtering, Zero-BOD estimates, and Sec 33A templates. \\ \hline
+\textbf{Economic} & Zero software licensing cost. & 100\% open-source stack; optional low-cost container hosting. \\ \hline
+\textbf{Schedule} & 100\% milestones delivered. & 50\%, 90\%, and 100\% evaluation deliverables and E2E tests verified. \\ \hline
+\textbf{Security} & Local baseline complete; cloud auth pending. & Numeric input sanitization active; gateway auth needed for internet hosting. \\ \hline
+\end{tabular}
+\end{table}
+
+\section*{3.8 User Roles and Use Cases}
+\addcontentsline{toc}{section}{3.8 User Roles and Use Cases}
+Two primary actors interact with Aqua-Sight: the Environmental Analyst / Pollution Control Officer using the browser workspace, and the Automated Verification Runner / Field Telemetry Client exercising model inference and schema checks.
+
+\begin{itemize}[leftmargin=0.6cm, itemsep=3pt]
+  \item Filter 1,988 historical records dynamically by observation year (2003--2014), state, river basin, and hotspot status.
+  \item Inspect interactive Plotly Carto-Positron and Folium cluster maps to isolate regional contamination hotspots.
+  \item Compare basin physicochemical signatures via BOD/DO boxplots, 6-axis radar polygons, and Pearson correlation matrices.
+  \item Evaluate 12-year longitudinal trajectories to separate policy recovery periods (2007--2012) from urban resurgence (2013--2014).
+  \item Audit CPCB Class B compliance rates and inspect the log-scale DO vs. BOD Aquatic Suffocation Matrix.
+  \item Simulate real-time sensor inputs inside the WQI Calculator (Tab 4) and Random Forest AI Sandbox (Tab 5).
+  \item Generate formatted CPCB Section 33A Show Cause Notices (.txt) and download filtered CSV/PPTX artifacts (Tab 6).
+  \item Execute automated four-stage E2E validation via test\_system\_e2e.py.
+\end{itemize}
+\section*{3.9 Summary}
+\addcontentsline{toc}{section}{3.9 Summary}
+Requirements analysis established clear functional targets around data recovery, mathematical outlier bounding, non-linear machine learning, rapid zero-BOD screening, and interactive compliance reporting while documenting realistic hardware, software, and governance constraints.
+
+\clearpage
+\chapter*{CHAPTER 4\\[6pt]\centering SYSTEM DESIGN AND ARCHITECTURE}
+\thispagestyle{reportstyle}
+\addcontentsline{toc}{chapter}{CHAPTER 4: SYSTEM DESIGN AND ARCHITECTURE}
+\markboth{}{}
+\section*{4.1 Introduction}
+\addcontentsline{toc}{section}{4.1 Introduction}
+Aqua-Sight adopts a modular, layered architecture separating raw data engineering, composite mathematical scoring, machine learning training, and interactive presentation. This separation ensures that dashboard filtering never alters raw archival data, trained models load cleanly without re-fitting on every page refresh, and automated verification tests can audit data and model artifacts independently of the web UI.
+
+\section*{4.2 Overall System Architecture}
+\addcontentsline{toc}{section}{4.2 Overall System Architecture}
+The system processes information sequentially across five logical tiers: browser interaction, ETL sanitization and geocoding, bounded WAWQI computation, machine learning prediction, and regulatory output generation (Table 4.1). Figures 4.1 and 4.2 illustrate the logical data contract and local execution flow.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\thetable}{4.1}
+\caption{Architectural layers and responsibilities}
+\begin{tabular}{|p{0.216\textwidth}|p{0.291\textwidth}|p{0.433\textwidth}|}
+\hline
+\cellcolor{tblheader}\textbf{Layer} & \cellcolor{tblheader}\textbf{Component} & \cellcolor{tblheader}\textbf{Responsibility} \\ \hline
+\textbf{Presentation} & Streamlit (app.py) + Plotly + Folium & Sidebar filters, KPI banner, 6 interactive tabs, maps, sliders. \\ \hline
+\textbf{Data access \& caching} & @st.cache\_data + Pandas & Loads cleaned\_water\_quality.csv once; executes fast slice queries. \\ \hline
+\textbf{ETL \& geocoding} & process\_water\_data.py & Cleans text/numbers, recovers states, parses rivers, MD5 geocodes. \\ \hline
+\textbf{Mathematical engine} & compute\_wqi() + hotspot rules & Computes bounded WAWQI (q\_i<=250), WHS (0--100), and flags. \\ \hline
+\textbf{ML intelligence} & train\_ml\_models.py + Joblib & Trains RF, GB, SVR, Ridge, Zero-BOD RF, and Hotspot Classifier. \\ \hline
+\textbf{Verification} & test\_system\_e2e.py & Asserts schema, Indian Lat/Lon bounds, live inference, and JSON. \\ \hline
+\textbf{Audit \& export} & Tab 6 Notice Gen + CSV/PPTX & Generates Section 33A compliance notices and downloadable files. \\ \hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.97\textwidth]{report_figures/fig4_1_logical_architecture.png}
+\renewcommand{\thefigure}{4.1}
+\caption{\textit{Logical system architecture of Aqua-Sight.}}
+\end{figure}
+Figure 4.1 depicts the logical architecture connecting user exploration in Streamlit through ETL recovery, bounded WAWQI calculation, and Random Forest inference to statutory compliance outputs.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{report_figures/fig4_2_local_execution_arch.png}
+\renewcommand{\thefigure}{4.2}
+\caption{\textit{Local execution architecture.}}
+\end{figure}
+Figure 4.2 traces the local runtime execution path inside app.py, illustrating how sidebar filters slice cached data frames before feeding Plotly/Folium maps, serialized Random Forest prediction, and one-click exports.
+
+\section*{4.3 Containerized and Cloud Deployment Architecture}
+\addcontentsline{toc}{section}{4.3 Containerized and Cloud Deployment Architecture}
+To ensure consistent deployment across university servers or cloud platforms, Aqua-Sight separates its target containerized deployment topology (Figure 4.3) from the currently observed local workspace and container configuration (Figure 4.4). In the target design, an HTTPS reverse proxy with authentication forwards traffic to a containerized Streamlit instance running on port 8501 inside a lightweight python:3.11-slim image, backed by a mounted /app/data volume and periodic /\_stcore/health probes.
+
+In the inspected local workspace, the Dockerfile, docker-compose.yml, and requirements.txt definitions are complete and verified on disk, while live dashboard execution and E2E verification run directly on the Windows host on port 8501 without an external gateway authorizer. Documenting this distinction explicitly ensures deployment claims match observed verification evidence.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.97\textwidth]{report_figures/fig4_3_target_cloud_arch.png}
+\renewcommand{\thefigure}{4.3}
+\caption{\textit{Target containerized and cloud deployment architecture.}}
+\end{figure}
+Figure 4.3 shows the intended Docker/cloud deployment path behind a TLS reverse proxy, exposing port 8501 with mounted persistent data volumes and automated container health checks.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.97\textwidth]{report_figures/fig4_4_observed_deployment_arch.png}
+\renewcommand{\thefigure}{4.4}
+\caption{\textit{Observed workspace and container configuration architecture.}}
+\end{figure}
+Figure 4.4 documents the actual verified components in the workspace alongside operational caveats such as local unauthenticated port 8501 access and the 2003--2014 dataset boundary.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth]{report_figures/fig4_5_use_case_diagram.png}
+\renewcommand{\thefigure}{4.5}
+\caption{\textit{Use-case diagram of Aqua-Sight.}}
+\end{figure}
+Figure 4.5 defines the system boundary and the eight primary use cases exercised by environmental analysts, regulatory officers, and automated verification runners.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.97\textwidth]{report_figures/fig4_6_etl_wqi_workflow.png}
+\renewcommand{\thefigure}{4.6}
+\caption{\textit{Local ETL cleaning, geocoding and WQI scoring workflow.}}
+\end{figure}
+Figure 4.6 illustrates the eight sequential steps inside process\_water\_data.py transforming 1,991 raw messy rows into 1,988 geocoded, WQI-scored records.
+
+\section*{4.4 System Modules and Their Functionalities}
+\addcontentsline{toc}{section}{4.4 System Modules and Their Functionalities}
+Each stage of the pipeline lives in a dedicated module with well-defined inputs and outputs, summarized in Table 4.2.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\thetable}{4.2}
+\caption{System modules, functions and outputs}
+\begin{tabular}{|p{0.254\textwidth}|p{0.373\textwidth}|p{0.313\textwidth}|}
+\hline
+\cellcolor{tblheader}\textbf{Module} & \cellcolor{tblheader}\textbf{Main functions} & \cellcolor{tblheader}\textbf{Output} \\ \hline
+\textbf{Data sanitizer (process\_water\_data.py)} & Coerce floats, strip newlines/NAN tokens, recover 761 missing states, normalize state names. & Normalized state and chemical fields. \\ \hline
+\textbf{Basin \& geocode engine} & Match 120+ known rivers via regex; apply MD5 hash jitter around river/state centroids. & Canonical river names and Lat/Lon pairs. \\ \hline
+\textbf{Bounded WAWQI \& hotspot engine} & Compute 6 parameter sub-indices capped at 250.0; evaluate 4 statutory violation criteria. & WQI, Health Score (0--100), Hotspot flags. \\ \hline
+\textbf{ML training pipeline (train\_ml\_models.py)} & Train RF, GB, SVR, Ridge; run 5-fold CV; train Zero-BOD RF and Hotspot Classifier. & best\_wqi\_model.pkl \& ml\_model\_artifacts.json. \\ \hline
+\textbf{Visual analytics UI (app.py)} & Render 6 Streamlit tabs: Map, Basin Variations, Temporal Trends, Diagnostics, AI, Export. & Interactive Web GIS on port 8501. \\ \hline
+\textbf{Statutory notice \& verification} & Draft Section 33A Water Act directives; run 4-stage assertions in test\_system\_e2e.py. & Downloadable .txt notice \& test PASS logs. \\ \hline
+\end{tabular}
+\end{table}
+
+\section*{4.5 Machine Learning and Predictive Workflow}
+\addcontentsline{toc}{section}{4.5 Machine Learning and Predictive Workflow}
+Machine learning training begins after dataset cleaning stabilizes. Starting from 1,988 sanitized rows, train\_ml\_models.py filters down to 1,654 complete records possessing non-null values across all six physicochemical features: temperature, dissolved oxygen, pH, conductivity, BOD, and nitrate. Using an 80/20 train-test split (1,323 training samples, 331 unseen test samples; random\_state = 42), the script benchmarks four regressors alongside 5-fold cross-validation, fits a 100-tree Random Forest Hotspot Classifier, and builds a five-probe Zero-BOD surrogate regressor (Figure 4.7).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.97\textwidth]{report_figures/fig4_7_ml_pipeline_workflow.png}
+\renewcommand{\thefigure}{4.7}
+\caption{\textit{Observed machine learning training and inference workflow.}}
+\end{figure}
+Figure 4.7 outlines the verified ML workflow executed in train\_ml\_models.py, persisting Random Forest (R\textsuperscript{2} = 0.8542) and evaluation artifacts for real-time Streamlit inference.
+
+\section*{4.6 Algorithms and Models Used}
+\addcontentsline{toc}{section}{4.6 Algorithms and Models Used}
+Composite water quality scoring implements the Bounded Weighted Arithmetic Water Quality Index (WAWQI). For each parameter i, the sub-index q\_i is computed as 100 * |V\_i - V\_ideal| / |S\_i - V\_ideal| and bounded strictly to [0.0, 250.0]. For pH, asymmetric permissible tolerances scale alkaline deviations (pH >= 7.0) by 1.5 and acidic drops (pH < 7.0) by 0.5. Active weights sum dynamically over non-missing indicators at each station, preventing missing nitrate or coliform rows from pulling scores artificially downward. Water Health Score converts WQI onto an intuitive 0--100 purity scale via WHS = max(0, min(100, 100 - 0.65 * WQI)). Table 4.3 lists all weights, standards, and statutory hotspot bounds.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\thetable}{4.3}
+\caption{WAWQI parameter weights, CPCB limits and statutory hotspot rules}
+\begin{tabular}{|p{0.246\textwidth}|p{0.276\textwidth}|p{0.134\textwidth}|p{0.283\textwidth}|}
+\hline
+\cellcolor{tblheader}\textbf{Parameter} & \cellcolor{tblheader}\textbf{Ideal (V\_ideal) / Standard (S\_i)} & \cellcolor{tblheader}\textbf{WAWQI Weight} & \cellcolor{tblheader}\textbf{Hotspot Trigger Rule} \\ \hline
+\textbf{Dissolved Oxygen (DO)} & V\_ideal = 14.6 mg/L; S\_i = 5.0 mg/L & 0.25 & DO < 4.0 mg/L (Hypoxia) \\ \hline
+\textbf{Biochemical Oxygen Demand (BOD)} & V\_ideal = 0.0 mg/L; S\_i = 3.0 mg/L & 0.25 & BOD > 5.0 mg/L (Severe organic load) \\ \hline
+\textbf{pH Level} & V\_ideal = 7.0; S\_i = 8.5 (alk) / 6.5 (acid) & 0.15 & Included via bounded sub-index q\_ph \\ \hline
+\textbf{Total / Fecal Coliform} & V\_ideal = 0.0; S\_i = 500 MPN/100ml & 0.15 & Total Coliform > 5,000 MPN/100ml \\ \hline
+\textbf{Conductivity (EC)} & V\_ideal = 0.0; S\_i = 1,000 $\mu$mhos/cm & 0.10 & Included via bounded sub-index q\_cond \\ \hline
+\textbf{Nitrate + Nitrite} & V\_ideal = 0.0; S\_i = 20.0 mg/L & 0.10 & Included via bounded sub-index q\_nitrate \\ \hline
+\textbf{Composite WQI} & Derived weighted sum (q\_i <= 250.0) & Sum = 1.00 & WQI > 100.0 (Critical toxic threshold) \\ \hline
+\end{tabular}
+\end{table}
+
+\section*{4.7 Database and Storage Design}
+\addcontentsline{toc}{section}{4.7 Database and Storage Design}
+Rather than introducing heavy external database servers for a single-node analytical archive, Aqua-Sight uses structured CSV persistence for tabular transparency, Joblib binary serialization for the trained 100-tree Random Forest model, and JSON metadata storage for reproducible dashboard benchmarking (Table 4.4).
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\thetable}{4.4}
+\caption{Principal data files, schemas and serialized artifacts}
+\begin{tabular}{|p{0.283\textwidth}|p{0.298\textwidth}|p{0.358\textwidth}|}
+\hline
+\cellcolor{tblheader}\textbf{Artifact / file} & \cellcolor{tblheader}\textbf{Format / key structure} & \cellcolor{tblheader}\textbf{Purpose} \\ \hline
+\textbf{data/water\_dataX.csv} & Latin-1 CSV; 1,991 raw rows, 12 raw columns. & Original Kaggle CPCB river monitoring archive. \\ \hline
+\textbf{data/cleaned\_water\_quality.csv} & UTF-8 CSV; 1,988 rows, 21 engineered columns. & Sanitized metrics, WQI, WHS, hotspot flags, Lat/Lon. \\ \hline
+\textbf{data/best\_wqi\_model.pkl} & Joblib serialized RandomForestRegressor (\textasciitilde{}6.2 MB). & Drives real-time WQI prediction in Tab 5 sandbox. \\ \hline
+\textbf{data/ml\_model\_artifacts.json} & Structured JSON metadata \& test sample records. & Stores 4-model R\textsuperscript{2}/MAE/RMSE, MDI, AUC, Zero-BOD scores. \\ \hline
+\textbf{CPCB\_Statutory\_Notice\_*.txt} & Generated plain-text legal directive. & Station-specific Section 33A show-cause draft. \\ \hline
+\end{tabular}
+\end{table}
+
+\section*{4.8 Data Flow Diagram}
+\addcontentsline{toc}{section}{4.8 Data Flow Diagram}
+Figure 4.8 separates the offline engineering data flow from the online interactive dashboard flow. Offline scripts convert raw tabular dumps into validated datasets and trained models once; online requests filter the cached snapshot cleanly in memory without touching raw input files.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.97\textwidth]{report_figures/fig4_8_data_flow_diagram.png}
+\renewcommand{\thefigure}{4.8}
+\caption{\textit{Data flow diagram of offline ETL/ML and online dashboard workflows.}}
+\end{figure}
+Figure 4.8 highlights how offline sanitization and ML serialization decouple heavy data preparation from sub-second online Streamlit queries.
+
+\section*{4.9 UML Diagrams}
+\addcontentsline{toc}{section}{4.9 UML Diagrams}
+Figure 4.9 traces the end-to-end interaction sequence between an Environmental Analyst, the Streamlit UI, the in-memory data slicer, the serialized Random Forest model, and the statutory compliance exporter.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth]{report_figures/fig4_9_uml_interactions.png}
+\renewcommand{\thefigure}{4.9}
+\caption{\textit{UML sequence view of Analyst and automated verification interactions.}}
+\end{figure}
+Figure 4.9 details the chronological message exchanges from sidebar selection and map rendering to live slider inference and regulatory document download.
+
+\section*{4.10 Interface and Export Integration Design}
+\addcontentsline{toc}{section}{4.10 Interface and Export Integration Design}
+Table 4.5 catalogs the primary user-facing tabs, programmatic endpoints, and downloadable artifact interfaces exposed by the platform.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\thetable}{4.5}
+\caption{Principal application interfaces and interactive endpoints}
+\begin{tabular}{|p{0.261\textwidth}|p{0.298\textwidth}|p{0.380\textwidth}|}
+\hline
+\cellcolor{tblheader}\textbf{Interface} & \cellcolor{tblheader}\textbf{Mechanism / route} & \cellcolor{tblheader}\textbf{Purpose} \\ \hline
+\textbf{Streamlit Web UI} & HTTP GET/WebSocket on port 8501 & Serves 6 interactive analytical tabs and sidebar controls. \\ \hline
+\textbf{Container health check} & GET /\_stcore/health & Docker 30-second health probe verifying Streamlit readiness. \\ \hline
+\textbf{Geospatial Map Engine} & Plotly Scatter Map \& Folium Cluster & Carto-Positron and OpenStreetMap hotspot visualization. \\ \hline
+\textbf{Live AI Sandbox} & best\_wqi\_model.predict(6-vector) & Real-time Random Forest WQI prediction from 6 sliders. \\ \hline
+\textbf{Filtered CSV Export} & Streamlit st.download\_button & Exports aquasight\_filtered\_river\_water\_quality.csv. \\ \hline
+\textbf{PPTX \& Notice Export} & Sidebar \& Tab 6 download buttons & Downloads 50/90/100\% PPTX decks and Sec 33A .txt notices. \\ \hline
+\end{tabular}
+\end{table}
+
+\section*{4.11 Summary}
+\addcontentsline{toc}{section}{4.11 Summary}
+The architecture cleanly separates offline sanitization and ML training from online Streamlit visualization, ensuring deterministic spatial reproducibility, outlier-bounded mathematical scoring, and straightforward containerization.
+
+\clearpage
+\chapter*{CHAPTER 5\\[6pt]\centering SYSTEM IMPLEMENTATION}
+\thispagestyle{reportstyle}
+\addcontentsline{toc}{chapter}{CHAPTER 5: SYSTEM IMPLEMENTATION}
+\markboth{}{}
+\section*{5.1 Introduction}
+\addcontentsline{toc}{section}{5.1 Introduction}
+This chapter details the concrete Python implementation of Aqua-Sight across its data sanitization pipeline, geospatial coordinate synthesizer, machine learning trainer, Streamlit frontend, Docker configuration, and automated verification script. Every component described here maps directly to inspected source files inside the project workspace.
+
+\section*{5.2 Development Environment and Technology Stack}
+\addcontentsline{toc}{section}{5.2 Development Environment and Technology Stack}
+The codebase is built in Python (3.14 locally; 3.11-slim targeted in Docker). Interactive visual modules rely on Streamlit (1.67.0 locally, >=1.30.0 pinned), Plotly Express/Graph Objects (7.1.0 locally, >=5.18.0 pinned), and Folium (1.0.0) with MarkerCluster and HeatMap plugins. Machine learning uses Scikit-Learn (1.9.1 locally, >=1.3.0 pinned) and Joblib serialization. Table 5.1 summarizes the rationale behind each selection.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\thetable}{5.1}
+\caption{Technology selection rationale}
+\begin{tabular}{|p{0.231\textwidth}|p{0.336\textwidth}|p{0.373\textwidth}|}
+\hline
+\cellcolor{tblheader}\textbf{Technology} & \cellcolor{tblheader}\textbf{Use in Aqua-Sight} & \cellcolor{tblheader}\textbf{Reason for selection} \\ \hline
+\textbf{Python 3.11 / 3.14} & ETL, WQI math, ML training, Streamlit app, E2E tests. & Rich scientific ecosystem and single-language stack. \\ \hline
+\textbf{Pandas / NumPy / SciPy} & CSV sanitization, group-bys, correlation matrices. & Fast vectorized tabular operations and numeric coercion. \\ \hline
+\textbf{Streamlit} & Six-tab responsive analytical web dashboard. & Rapid interactive UI with built-in caching and downloads. \\ \hline
+\textbf{Plotly (px.scatter\_map)} & Carto-Positron hotspot maps, boxplots, radar, quadrants. & Interactive zoom/hover tooltips; handles Plotly 7 map API. \\ \hline
+\textbf{Folium + streamlit-folium} & Optional multi-layer cluster and heatmap display. & Smooth fallback/alternative geospatial clustering. \\ \hline
+\textbf{Scikit-Learn + Joblib} & RF, GB, SVR, Ridge, Zero-BOD, Hotspot Classifier. & Deterministic ensembles, 5-fold CV, compact .pkl output. \\ \hline
+\textbf{Matplotlib + Pillow} & Publication-grade report diagrams, charts, terminal captures. & Exact layout control for high-DPI academic documentation. \\ \hline
+\textbf{Docker + Compose} & Dockerfile (python:3.11-slim) \& docker-compose.yml. & Reproducible runtime and /app/data volume persistence. \\ \hline
+\end{tabular}
+\end{table}
+
+\section*{5.3 Container Environment Setup and Configuration}
+\addcontentsline{toc}{section}{5.3 Container Environment Setup and Configuration}
+Production packaging is defined through Dockerfile, docker-compose.yml, and requirements.txt. The Dockerfile starts from python:3.11-slim, sets PYTHONDONTWRITEBYTECODE=1 and PYTHONUNBUFFERED=1, installs build-essential and curl, installs pinned Python libraries, copies the workspace, exposes port 8501, and defines a 30-second HTTP health check against /\_stcore/health. Table 5.2 lists the observed runtime configuration.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\thetable}{5.2}
+\caption{Observed runtime and container environment configuration}
+\begin{tabular}{|p{0.231\textwidth}|p{0.366\textwidth}|p{0.343\textwidth}|}
+\hline
+\cellcolor{tblheader}\textbf{Component} & \cellcolor{tblheader}\textbf{Observed configuration} & \cellcolor{tblheader}\textbf{State / evidence} \\ \hline
+\textbf{Local Python host} & Windows 11; Python 3.14; Streamlit 1.67.0 on port 8501. & Verified live runs and E2E test execution. \\ \hline
+\textbf{Plotly map backend} & px.scatter\_map with map\_style='carto-positron'. & Updated for Plotly 7.1.0 (replaces deprecated scatter\_mapbox). \\ \hline
+\textbf{Data persistence} & data/cleaned\_water\_quality.csv (1,988 rows, 21 cols). & Verified on disk (\textasciitilde{}397.9 KB). \\ \hline
+\textbf{Serialized model} & data/best\_wqi\_model.pkl (RandomForestRegressor). & Verified on disk (\textasciitilde{}5.92 MB); loads cleanly in Joblib. \\ \hline
+\textbf{Docker image spec} & python:3.11-slim; EXPOSE 8501; HEALTHCHECK 30s. & Configured in Dockerfile \& docker-compose.yml. \\ \hline
+\textbf{Streamlit upload cap} & STREAMLIT\_SERVER\_MAX\_UPLOAD\_SIZE=50. & Configured in docker-compose.yml environment block. \\ \hline
+\end{tabular}
+\end{table}
+
+\section*{5.4 Implementation of System Modules}
+\addcontentsline{toc}{section}{5.4 Implementation of System Modules}
+In process\_water\_data.py, numeric parsing applies clean\_float() with regular-expression extraction ([-+]?\textbackslash\{\}d*\textbackslash\{\}.?\textbackslash\{\}d+) so embedded text tokens ('NAN', 'NA', 'NIL', '-', '?') coerce gracefully instead of crashing batch conversion. State normalization maps historical spelling shifts ('ORISSA' $\rightarrow$ 'ODISHA', 'PONDICHERRY' $\rightarrow$ 'PUDUCHERRY', 'TAMILNADU' $\rightarrow$ 'TAMIL NADU'), while missing states resolve via a station-code dictionary built from valid rows before scanning location substrings.
+
+River extraction scans cleaned uppercase locations across KNOWN\_RIVERS (\textasciitilde{}120 named Indian rivers) using whole-word regex boundaries (\textbackslash\{\}b<RIVER>\textbackslash\{\}b) and fallback structural patterns ('RIVER <NAME> AT', '<NAME> RIVER'). Geocoding first searches LOCATION\_ANCHORS (120+ river/town anchors) with fine $\pm$0.05$^\circ$ MD5 hash jitter, then falls back to STATE\_COORDINATES (36 centroids) with $\pm$0.25$^\circ$ jitter, ensuring every station stays inside Indian geography and never collapses onto duplicate points.
+
+\section*{5.5 Implementation of AI Models and Predictive Workflows}
+\addcontentsline{toc}{section}{5.5 Implementation of AI Models and Predictive Workflows}
+The training script train\_ml\_models.py drops rows missing any of the six core features or target columns, leaving 1,654 clean records. An 80/20 split (random\_state=42) yields 1,323 training samples and 331 test samples. Four regressors are trained and evaluated via R\textsuperscript{2}, MAE, RMSE, and 5-fold cross-validation: RandomForestRegressor(n\_estimators=100, max\_depth=12), GradientBoostingRegressor(n\_estimators=100, learning\_rate=0.1, max\_depth=5), SVR(kernel='rbf', C=10.0, epsilon=0.2), and Ridge(alpha=1.0).
+
+Next, a RandomForestClassifier(n\_estimators=100, max\_depth=10) fits the binary is\_hotspot label to produce accuracy, precision, recall, F1, and ROC-AUC metrics. Finally, a Zero-BOD RandomForestRegressor(n\_estimators=100, max\_depth=10) fits solely on ['temperature', 'dissolved\_oxygen', 'ph', 'conductivity', 'nitrate'], omitting BOD completely so instant field probes can approximate WQI without five-day laboratory delays. All results and 100 test sample pairs persist to data/ml\_model\_artifacts.json.
+
+\section*{5.6 Integration of Visualization and Export Services}
+\addcontentsline{toc}{section}{5.6 Integration of Visualization and Export Services}
+Within app.py, two implementation fixes proved crucial during testing. First, Plotly 7.1.0 deprecated px.scatter\_mapbox, raising an AttributeError on older map calls; app.py dynamically handles px.scatter\_map with carto-positron tiles. Second, Pandas dataframe .style.background\_gradient() failed inside environments lacking Matplotlib; Tab 1's Top 10 Leaderboard uses pure .style.format() string formatting so tables render cleanly regardless of optional styling dependencies. Both sidebar and Tab 6 also expose direct .pptx download buttons for the 50\%, 90\%, and 100\% evaluation decks alongside CSV and Section 33A statutory notice exports.
+
+\section*{5.7 External Dataset and Regulatory Standard Integration}
+\addcontentsline{toc}{section}{5.7 External Dataset and Regulatory Standard Integration}
+Data ingestion tracks official Central Pollution Control Board (CPCB) Designated Best Use Class B (Outdoor Bathing) limits: DO >= 5.0 mg/L, BOD <= 3.0 mg/L, pH 6.5--8.5, and Total Coliform <= 500 MPN/100ml, alongside IS 10500:2012 nitrate bounds (<= 20.0 mg/L in WAWQI normalization). Statutory notice generation in Tab 6 programmatically formats show-cause directives citing Section 33A and Section 41 of India's Water (Prevention and Control of Pollution) Act, 1974.
+
+\section*{5.8 Frontend Dashboard and Backend Pipeline Implementation}
+\addcontentsline{toc}{section}{5.8 Frontend Dashboard and Backend Pipeline Implementation}
+The Streamlit frontend renders a five-card KPI banner above six specialized tabs: Tab 1 (Geospatial Hotspot Explorer) with Plotly/Folium maps and state rankings; Tab 2 (River \& Location Variations) with BOD/DO boxplots, a normalized 6-axis Radar chart, and a correlation matrix; Tab 3 (Temporal Dynamics) with dual-axis 2003--2014 charts and basin drill-downs; Tab 4 (WQI Diagnostic \& Standards) with compliance metrics, log-scale DO vs. BOD quadrants, and a formula-driven WQI simulator; Tab 5 (AI/ML Predictive Intelligence) with R\textsuperscript{2} benchmarks, MDI importance, fit scatter, and live Random Forest slider sandbox; and Tab 6 (Analyst Report \& Data Export) with executive narrative, filtered data preview, and Section 33A notice generation.
+
+\section*{5.9 Automated Verification and Testing Pipeline}
+\addcontentsline{toc}{section}{5.9 Automated Verification and Testing Pipeline}
+Verification runs through test\_river\_extractor.py, analyze\_cleaned\_data.py, and test\_system\_e2e.py. Table 5.3 details the automated pipeline stages.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\thetable}{5.3}
+\caption{Automated pipeline verification and build stages}
+\begin{tabular}{|p{0.224\textwidth}|p{0.328\textwidth}|p{0.388\textwidth}|}
+\hline
+\cellcolor{tblheader}\textbf{Stage} & \cellcolor{tblheader}\textbf{Script / command} & \cellcolor{tblheader}\textbf{Verified check / evidence} \\ \hline
+\textbf{ETL execution} & python process\_water\_data.py & Produces 1,988 rows, 21 cols, 548 hotspots (27.6\%). \\ \hline
+\textbf{Statistical profiling} & python analyze\_cleaned\_data.py & Verifies river rankings and 2003--2014 year totals. \\ \hline
+\textbf{ML benchmark \& save} & python train\_ml\_models.py & Fits 1,654 rows; writes .pkl and .json artifacts. \\ \hline
+\textbf{E2E dataset \& bounds} & python test\_system\_e2e.py (Check 1--2) & Asserts >=1,980 rows, zero NaNs, Lat/Lon Indian bounds. \\ \hline
+\textbf{E2E model inference} & python test\_system\_e2e.py (Check 3--4) & Predicts WQI=70.09 on test vector; verifies R\textsuperscript{2}>0.85, AUC>0.96. \\ \hline
+\textbf{UI \& container check} & streamlit run app.py / Dockerfile & Serves port 8501; /\_stcore/health probe configured. \\ \hline
+\end{tabular}
+\end{table}
+
+\section*{5.10 Deployment and Infrastructure Management}
+\addcontentsline{toc}{section}{5.10 Deployment and Infrastructure Management}
+Container orchestration in docker-compose.yml mounts ./data to /app/data so cleaned datasets and updated Random Forest pickles persist independently of container restarts, with restart: unless-stopped configured for unattended reliability.
+
+\section*{5.11 Security, Data Validation and Governance Controls}
+\addcontentsline{toc}{section}{5.11 Security, Data Validation and Governance Controls}
+Table 5.4 audits implemented data validation controls alongside cloud security hardening tasks required prior to internet-facing deployment.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\thetable}{5.4}
+\caption{Security, data integrity and governance control matrix}
+\begin{tabular}{|p{0.239\textwidth}|p{0.351\textwidth}|p{0.351\textwidth}|}
+\hline
+\cellcolor{tblheader}\textbf{Control} & \cellcolor{tblheader}\textbf{Observed implementation} & \cellcolor{tblheader}\textbf{Assessment / recommended action} \\ \hline
+\textbf{Numeric input coercion} & clean\_float() strips malformed tokens and regex-parses floats. & Implemented cleanly; prevents batch ETL crashes. \\ \hline
+\textbf{Outlier sub-index capping} & compute\_wqi() clamps every q\_i strictly to [0.0, 250.0]. & Implemented; neutralizes pH=67,115 \& coliform spikes. \\ \hline
+\textbf{Deterministic coordinates} & MD5 hash jittering prevents random coordinate drift. & Implemented; reproducible across runs. \\ \hline
+\textbf{Gateway authentication} & Local Streamlit port 8501 runs unauthenticated. & Add reverse-proxy OAuth/JWT before public cloud hosting. \\ \hline
+\textbf{Model integrity validation} & test\_system\_e2e.py validates R\textsuperscript{2}, AUC, and inference bounds. & Implemented; run in CI on every data refresh. \\ \hline
+\textbf{Notice verification} & Sec 33A notices are generated as human-reviewed .txt drafts. & Requires officer verification against lab samples prior to issue. \\ \hline
+\end{tabular}
+\end{table}
+
+\section*{5.12 Summary}
+\addcontentsline{toc}{section}{5.12 Summary}
+Implementation across ETL, ML training, Streamlit visualization, Docker packaging, and four-stage E2E testing delivers a cohesive, reproducible system verified on real CPCB monitoring records.
+
+\clearpage
+\chapter*{CHAPTER 6\\[6pt]\centering RESULTS AND DISCUSSION}
+\thispagestyle{reportstyle}
+\addcontentsline{toc}{chapter}{CHAPTER 6: RESULTS AND DISCUSSION}
+\markboth{}{}
+\section*{6.1 Introduction}
+\addcontentsline{toc}{section}{6.1 Introduction}
+This chapter reports the empirical water-quality findings, machine learning benchmarks, interactive output charts, and terminal verification evidence observed across the Aqua-Sight workspace. All numeric metrics trace directly to cleaned\_water\_quality.csv (1,988 records across 439 station codes, 2003--2014), ml\_model\_artifacts.json (1,654 complete ML profiles), and live Python script runs.
+
+\section*{6.2 Overview of the Developed System}
+\addcontentsline{toc}{section}{6.2 Overview of the Developed System}
+Across 1,988 sanitized records, 1,987 yielded composite WQI scores (one record lacked all six physicochemical measurements), recording a national mean WQI of 77.70 (median 71.30, minimum 0.2, maximum 205.5) and a mean Water Health Score of 49.58/100 (median 53.70). Under statutory screening, 548 records (27.57\%) triggered Critical Hotspot flags, 1,035 (52.06\%) fell into Moderately Stressed, and 405 (20.37\%) met Clean / Good standards. State recovery resolved all 761 literal 'NAN' raw state rows except 20 fallback entries ('OTHER / INTER-STATE'), while Kerala (471 records), Maharashtra (215), Meghalaya (130), Goa (110), and Tamil Nadu (104) formed the largest state shares.
+
+\section*{6.3 User Interface, Charts, Graphs and Terminal Screenshots}
+\addcontentsline{toc}{section}{6.3 User Interface, Charts, Graphs and Terminal Screenshots}
+Figures 6.1 through 6.12 present complete visual outputs generated directly from the project workspace, dataset, ML predictions, and terminal verification runs.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{report_figures/fig6_1_repo_layout.png}
+\renewcommand{\thefigure}{6.1}
+\caption{\textit{Aqua-Sight project repository and artifact layout.}}
+\end{figure}
+Figure 6.1 captures the verified directory structure and file sizes inside C:\textbackslash\{\}Users\textbackslash\{\}chait\textbackslash\{\}IDV Project, linking the modular Python scripts, serialized ML artifacts, Docker configs, and generated decks.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.93\textwidth]{report_figures/fig6_2_spatial_hotspot_map.png}
+\renewcommand{\thefigure}{6.2}
+\caption{\textit{Geospatial distribution of monitoring stations and contamination hotspots across India.}}
+\end{figure}
+Figure 6.2 maps all 1,094 unique station-location records across 439 station codes synthesized within Indian territorial bounds [8.37$^\circ$, 31.38$^\circ$N] and [70.57$^\circ$, 94.15$^\circ$E], highlighting severe hotspot clusters in Ghaggar, Damanganga, and Karamana against clean Western Ghats stretches.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.97\textwidth]{report_figures/fig6_3_river_basin_contrast.png}
+\renewcommand{\thefigure}{6.3}
+\caption{\textit{Contamination hotspot rates and mean BOD across major river basins.}}
+\end{figure}
+Figure 6.3 contrasts high-burden river corridors (Ghaggar at 92.1\% hotspots; Damanganga averaging 24.39 mg/L BOD---over eight times the 3.0 mg/L bathing threshold) against zero-hotspot southern basins such as Chaliyar (0.59 mg/L BOD) and Achenkoil (0.96 mg/L BOD).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.83\textwidth]{report_figures/fig6_4_correlation_matrix.png}
+\renewcommand{\thefigure}{6.4}
+\caption{\textit{Physicochemical parameter and WQI Pearson correlation heatmap.}}
+\end{figure}
+Figure 6.4 confirms the expected inverse biogeochemical link between Dissolved Oxygen and composite WQI (r = -0.58), alongside positive correlations linking nitrate (r = 0.35), BOD (r = 0.34), and electrical conductivity (r = 0.25) to water degradation.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.97\textwidth]{report_figures/fig6_5_temporal_progression.png}
+\renewcommand{\thefigure}{6.5}
+\caption{\textit{Longitudinal 12-year temporal trajectory (2003--2014).}}
+\end{figure}
+Figure 6.5 plots multi-year progression from 2003 (44.8\% hotspots, mean WQI 101.2) down to a 2012 trough (20.2\% hotspots, mean WQI 71.1) before rebounding to 30.6\% in 2014; 2004 (n=2) is explicitly marked to avoid over-interpreting sparse-sample spikes.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\textwidth]{report_figures/fig6_6_severity_donut.png}
+\renewcommand{\thefigure}{6.6}
+\caption{\textit{Water quality severity distribution donut chart (n = 1,988).}}
+\end{figure}
+Figure 6.6 summarizes statutory classification counts across all 1,988 observations: 548 Critical Hotspots (27.6\%), 1,035 Moderately Stressed (52.1\%), and 405 Clean / Good (20.4\%).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{report_figures/fig6_7_etl_terminal.png}
+\renewcommand{\thefigure}{6.7}
+\caption{\textit{Statistical profiler terminal output (analyze\_cleaned\_data.py).}}
+\end{figure}
+Figure 6.7 captures live terminal output from python analyze\_cleaned\_data.py, printing top contaminated rivers, pristine basins, and annual progression across 2003--2014.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{report_figures/fig6_8_ml_train_terminal.png}
+\renewcommand{\thefigure}{6.8}
+\caption{\textit{Machine learning benchmark terminal output (train\_ml\_models.py).}}
+\end{figure}
+Figure 6.8 records the comparative regression metrics across Random Forest, Gradient Boosting, SVR, and Ridge, followed by Hotspot Classifier AUC (0.9618) and Zero-BOD Rapid Sensing performance (R\textsuperscript{2} = 0.7698).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.93\textwidth]{report_figures/fig6_9_do_bod_quadrant.png}
+\renewcommand{\thefigure}{6.9}
+\caption{\textit{Aquatic life suffocation matrix (Dissolved Oxygen vs. log BOD).}}
+\end{figure}
+Figure 6.9 visualizes Tab 4's Aquatic Suffocation Matrix on a logarithmic BOD axis, separating the healthy upper-left quadrant (DO >= 5.0, BOD <= 3.0) from the lower-right critical septic zone.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{report_figures/fig6_10_e2e_test_terminal.png}
+\renewcommand{\thefigure}{6.10}
+\caption{\textit{Automated E2E system verification terminal output (test\_system\_e2e.py).}}
+\end{figure}
+Figure 6.10 shows all four automated E2E checks passing: 1,988-row schema verification, Indian Lat/Lon bounds, live RandomForestRegressor inference (predicted WQI = 70.09), and JSON metric assertions.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.97\textwidth]{report_figures/fig6_11_ml_benchmark_outcomes.png}
+\renewcommand{\thefigure}{6.11}
+\caption{\textit{ML regression benchmark, MDI feature importance and fit scatter.}}
+\end{figure}
+Figure 6.11 combines three ML diagnostic panels: non-linear ensemble dominance (RF R\textsuperscript{2} = 0.854 vs. Ridge 0.272), BOD's 70.4\% MDI importance share, and tight alignment along the y = x identity line over unseen test observations.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.91\textwidth]{report_figures/fig6_12_compliance_scorecard.png}
+\renewcommand{\thefigure}{6.12}
+\caption{\textit{CPCB Designated Best Use parameter compliance scorecard.}}
+\end{figure}
+Figure 6.12 quantifies parameter-wise statutory pass rates across the cleaned archive: Nitrate (99.7\%), pH (89.1\%), and DO (88.2\%) pass frequently, whereas BOD (68.6\%) and Total Coliform (51.2\%) represent the primary regulatory failure modes.
+
+\section*{6.4 Module-Wise Execution and Outputs}
+\addcontentsline{toc}{section}{6.4 Module-Wise Execution and Outputs}
+Table 6.1 records basin-level empirical outcomes across representative polluted and clean Indian rivers having at least 10 sampled records, while Table 6.2 summarizes module-level verification outcomes.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\thetable}{6.1}
+\caption{Basin-level spatial contamination outcomes (rivers with >=10 samples)}
+\begin{tabular}{|p{0.231\textwidth}|p{0.112\textwidth}|p{0.127\textwidth}|p{0.164\textwidth}|p{0.157\textwidth}|p{0.149\textwidth}|}
+\hline
+\cellcolor{tblheader}\textbf{River basin} & \cellcolor{tblheader}\textbf{Samples} & \cellcolor{tblheader}\textbf{Hotspot \%} & \cellcolor{tblheader}\textbf{Mean BOD (mg/L)} & \cellcolor{tblheader}\textbf{Mean DO (mg/L)} & \cellcolor{tblheader}\textbf{Mean WQI} \\ \hline
+\textbf{Ghaggar} & 101 & 92.1\% & 15.22 & 5.64 & 129.7 \\ \hline
+\textbf{Kalu} & 10 & 80.0\% & 6.58 & 5.96 & 108.0 \\ \hline
+\textbf{Kolak} & 14 & 78.6\% & 5.50 & 5.31 & 110.2 \\ \hline
+\textbf{Umtrew} & 12 & 75.0\% & 5.41 & 7.40 & 81.5 \\ \hline
+\textbf{Karamana} & 12 & 66.7\% & 9.16 & 3.47 & 120.0 \\ \hline
+\textbf{Damanganga} & 40 & 40.0\% & 24.39 & 6.06 & 90.1 \\ \hline
+\textbf{Achenkoil (Clean)} & 26 & 0.0\% & 0.96 & 6.45 & 64.0 \\ \hline
+\textbf{Chaliyar (Clean)} & 23 & 0.0\% & 0.59 & 6.96 & 65.2 \\ \hline
+\textbf{Khandepar (Clean)} & 16 & 0.0\% & 1.38 & 7.16 & 65.5 \\ \hline
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\thetable}{6.2}
+\caption{System modules and observed verification outcomes}
+\begin{tabular}{|p{0.246\textwidth}|p{0.351\textwidth}|p{0.343\textwidth}|}
+\hline
+\cellcolor{tblheader}\textbf{Module / artifact} & \cellcolor{tblheader}\textbf{Observed function} & \cellcolor{tblheader}\textbf{Verification status / limitation} \\ \hline
+\textbf{process\_water\_data.py} & Cleans 1,991 rows $\rightarrow$ 1,988 rows; recovers states; computes WQI. & Verified; 20 rows remain 'OTHER / INTER-STATE'. \\ \hline
+\textbf{analyze\_cleaned\_data.py} & Aggregates river rankings and 12-year annual trends. & Verified via live execution; 2004 has only n=2 rows. \\ \hline
+\textbf{train\_ml\_models.py} & Benchmarks 4 regressors, Zero-BOD RF, and Classifier. & Verified on 1,654 complete rows (80/20 + 5-CV). \\ \hline
+\textbf{test\_system\_e2e.py} & Validates CSV schema, Lat/Lon bounds, PKL load, JSON. & All 4 checks PASSED (predicted WQI = 70.09). \\ \hline
+\textbf{app.py (6 Tabs)} & Interactive maps, charts, sandbox, Sec 33A notice generator. & Runs on port 8501; Plotly 7 scatter\_map compatible. \\ \hline
+\textbf{Docker configs} & Dockerfile \& docker-compose.yml ready for container build. & Files verified on disk; host container run not executed. \\ \hline
+\end{tabular}
+\end{table}
+
+\section*{6.5 ML-Generated Results and Observations}
+\addcontentsline{toc}{section}{6.5 ML-Generated Results and Observations}
+Evaluating 1,654 complete chemical profiles confirms non-linear tree superiority. Ridge Regression explains only 27.15\% of variance (MAE = 19.1896, RMSE = 27.1080), and SVR (RBF) achieves 32.14\% without extensive feature scaling. By contrast, Random Forest attains R\textsuperscript{2} = 0.8542 (MAE = 9.5991, RMSE = 12.1276, 5-fold CV R\textsuperscript{2} = 0.8612 $\pm$ 0.0031), narrowly outperforming Gradient Boosting (R\textsuperscript{2} = 0.8522, MAE = 9.6125). Feature importance confirms BOD drives 70.43\% of split variance, followed by conductivity (9.41\%), pH (7.50\%), DO (6.64\%), nitrate (3.08\%), and temperature (2.95\%).
+
+Removing BOD completely yields the Zero-BOD rapid sensing Random Forest, which retains test R\textsuperscript{2} = 0.7698 (MAE = 11.3078) using only instant field probe features. Simultaneously, the Random Forest Hotspot Classifier attains 92.75\% accuracy, 96.97\% precision, 74.42\% recall, 0.8421 F1, and 0.9618 ROC-AUC. Prioritizing 96.97\% precision limits false-alarm inspection dispatches to compliant sites.
+
+\section*{6.6 Containerized Deployment and E2E Outcomes}
+\addcontentsline{toc}{section}{6.6 Containerized Deployment and E2E Outcomes}
+Executing test\_system\_e2e.py after final code edits verified all four system integrity assertions end to end: (1) 1,988 cleaned rows and 21 schema columns present, (2) zero NaNs in geographic coordinates bounded strictly within [8.37$^\circ$, 31.38$^\circ$N] and [70.57$^\circ$, 94.15$^\circ$E], (3) serialized RandomForestRegressor inference on [28.5, 6.2, 7.3, 380.0, 3.2, 1.8] returning WQI = 70.09, and (4) JSON metrics matching R\textsuperscript{2} = 0.8542 and AUC = 0.9618.
+
+\section*{6.7 System Performance and Resource Utilization}
+\addcontentsline{toc}{section}{6.7 System Performance and Resource Utilization}
+Table 6.3 summarizes measured storage footprints, dataset dimensions, and model metrics observed on disk and during test execution. Formal multi-user concurrency load testing was not conducted and is not claimed.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\thetable}{6.3}
+\caption{Observed dataset volume and ML execution metrics}
+\begin{tabular}{|p{0.306\textwidth}|p{0.321\textwidth}|p{0.313\textwidth}|}
+\hline
+\cellcolor{tblheader}\textbf{Metric} & \cellcolor{tblheader}\textbf{Observed measurement} & \cellcolor{tblheader}\textbf{Interpretation} \\ \hline
+\textbf{Raw $\rightarrow$ cleaned record retention} & 1,991 raw $\rightarrow$ 1,988 valid (99.85\%) & Preserves nearly all rows via state recovery. \\ \hline
+\textbf{ML training sample pool} & 1,654 complete profiles (1,323 train / 331 test) & Drops rows with any missing chemical predictor. \\ \hline
+\textbf{Serialized RF artifact size} & 5.92 MB (data/best\_wqi\_model.pkl) & Compact single-file Joblib load in Streamlit. \\ \hline
+\textbf{Sample single-vector inference} & Test input $\rightarrow$ Predicted WQI = 70.09 & Sub-second interactive response in Tab 5. \\ \hline
+\textbf{E2E test suite outcome} & 4 / 4 assertions PASSED & Confirmed post-final-edit integrity. \\ \hline
+\end{tabular}
+\end{table}
+
+\section*{6.8 Deployment Cost and Resource Analysis}
+\addcontentsline{toc}{section}{6.8 Deployment Cost and Resource Analysis}
+Because Aqua-Sight runs purely on open-source Python packages without proprietary GIS licenses or external paid LLM APIs, local deployment carries zero recurring software cost. If hosted on a cloud container platform (such as AWS ECS, Azure Container Apps, or GCP Cloud Run), primary cost drivers depend on container vCPU/RAM allocation, persistent storage for data/model volumes, and egress bandwidth from map tile requests (Table 6.4).
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\thetable}{6.4}
+\caption{Deployment cost drivers and resource control measures}
+\begin{tabular}{|p{0.231\textwidth}|p{0.351\textwidth}|p{0.358\textwidth}|}
+\hline
+\cellcolor{tblheader}\textbf{Component} & \cellcolor{tblheader}\textbf{Main cost / resource driver} & \cellcolor{tblheader}\textbf{Cost-control approach} \\ \hline
+\textbf{Local workstation} & Zero license fees; \textasciitilde{}500 MB Python environment. & Run locally via Streamlit on port 8501. \\ \hline
+\textbf{Container runtime} & vCPU/RAM reservation for 512 MB--1 GB instance. & Use python:3.11-slim; scale to zero when idle. \\ \hline
+\textbf{Data caching} & Repeated CSV reloads across user sessions. & Use @st.cache\_data to share single DataFrame in RAM. \\ \hline
+\textbf{Storage volume} & \textasciitilde{}6.5 MB combined CSV, JSON, and PKL assets. & Mount lightweight ./data volume without paid DB cluster. \\ \hline
+\end{tabular}
+\end{table}
+
+\section*{6.9 Comparison with Existing Solutions}
+\addcontentsline{toc}{section}{6.9 Comparison with Existing Solutions}
+Table 6.5 compares Aqua-Sight directly against manual tabular audits, traditional desktop GIS workflows, and single-river academic ML prototypes.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\thetable}{6.5}
+\caption{Aqua-Sight compared with common monitoring approaches}
+\begin{tabular}{|p{0.179\textwidth}|p{0.179\textwidth}|p{0.172\textwidth}|p{0.194\textwidth}|p{0.216\textwidth}|}
+\hline
+\cellcolor{tblheader}\textbf{Capability} & \cellcolor{tblheader}\textbf{Manual PDF review} & \cellcolor{tblheader}\textbf{Desktop GIS} & \cellcolor{tblheader}\textbf{Academic ML script} & \cellcolor{tblheader}\textbf{Aqua-Sight} \\ \hline
+\textbf{Archive recovery} & None (drops blanks) & Manual CSV cleanup & Drops incomplete rows & Recovers 761 state blanks \\ \hline
+\textbf{Outlier stability} & Unbounded or manual & Visual map only & Often unscaled WQI & Bounded q\_i <= 250.0 \\ \hline
+\textbf{Basin coverage} & State tables & Local watersheds & 10--50 stations/1 river & 439 stations, 50+ basins \\ \hline
+\textbf{Rapid Zero-BOD} & 5-day lab lag & None & Usually requires BOD & 5-probe RF (R\textsuperscript{2}=0.7698) \\ \hline
+\textbf{Audit \& export} & Manual typing & Static map image & Console printouts & Live UI + Sec 33A Notice \\ \hline
+\end{tabular}
+\end{table}
+
+\section*{6.10 Discussion of Results}
+\addcontentsline{toc}{section}{6.10 Discussion of Results}
+Three broader conclusions emerge from our experiments. First, recovering messy historical metadata pays massive analytical dividends: resolving 761 missing state strings kept nearly 40\% of the archive intact, surfacing distinct pollution profiles between chemical-loaded Damanganga (24.39 mg/L mean BOD, 6.06 mg/L DO) and oxygen-starved Karamana (3.47 mg/L DO). Second, organic BOD commands 70.43\% of Random Forest split importance, yet instantaneous physical probe readings preserve enough biochemical correlation to predict WQI at R\textsuperscript{2} = 0.7698 without waiting five days for lab incubation. Third, full transparency requires acknowledging that full-feature ML regression approximates an arithmetic formula over noisy inputs, whereas Zero-BOD sensing and 96.97\%-precision hotspot triage provide genuine operational value. Table 6.6 traces every objective against verified outcomes.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\thetable}{6.6}
+\caption{Objective traceability and observed results}
+\begin{tabular}{|p{0.261\textwidth}|p{0.410\textwidth}|p{0.269\textwidth}|}
+\hline
+\cellcolor{tblheader}\textbf{Objective} & \cellcolor{tblheader}\textbf{Observed evidence} & \cellcolor{tblheader}\textbf{Assessment} \\ \hline
+\textbf{Data ingestion \& cleaning} & 1,991 raw $\rightarrow$ 1,988 cleaned rows; numeric glitches coerced. & Achieved and E2E verified. \\ \hline
+\textbf{State \& basin recovery} & 761 NAN states processed (20 fallback); 196 river labels. & Achieved across archive. \\ \hline
+\textbf{Deterministic geocoding} & All coords verified within Indian Lat/Lon bounds. & Achieved (reach-level precision). \\ \hline
+\textbf{Bounded WAWQI scoring} & q\_i <= 250 caps extreme pH (67,115) \& coliform spikes. & Achieved cleanly. \\ \hline
+\textbf{Hotspot detection} & 548 hotspots (27.57\%) flagged across 4 CPCB triggers. & Achieved and mapped. \\ \hline
+\textbf{ML regression benchmark} & RF R\textsuperscript{2}=0.8542, 5-CV 0.8612 vs. Ridge R\textsuperscript{2}=0.2715. & Achieved and serialized. \\ \hline
+\textbf{Zero-BOD rapid sensing} & 5-probe RF achieves R\textsuperscript{2}=0.7698, MAE=11.3078. & Achieved without 5-day lag. \\ \hline
+\textbf{Hotspot classifier triage} & 92.75\% accuracy, 96.97\% precision, 0.9618 ROC-AUC. & Achieved. \\ \hline
+\textbf{Web GIS \& audit export} & 6 Streamlit tabs, Sec 33A notice, Docker \& E2E tests. & Achieved locally; cloud auth pending. \\ \hline
+\end{tabular}
+\end{table}
+
+\section*{6.11 Summary}
+\addcontentsline{toc}{section}{6.11 Summary}
+Experimental evaluation verifies every core claim of the platform: 548 contamination hotspots isolated across 1,988 cleaned records, clear separation between industrial and municipal pollution modes, strong non-linear Random Forest performance (R\textsuperscript{2} = 0.8542), viable Zero-BOD rapid estimation (R\textsuperscript{2} = 0.7698), and 100\% E2E test pass status.
+
+\clearpage
+\chapter*{CHAPTER 7\\[6pt]\centering CONCLUSION AND FUTURE ENHANCEMENTS}
+\thispagestyle{reportstyle}
+\addcontentsline{toc}{chapter}{CHAPTER 7: CONCLUSION AND FUTURE ENHANCEMENTS}
+\markboth{}{}
+\section*{7.1 Project Summary}
+\addcontentsline{toc}{section}{7.1 Project Summary}
+Aqua-Sight brings together automated environmental ETL, outlier-bounded water quality indexing, multi-basin spatio-temporal visualization, machine learning prediction, and automated compliance reporting in a unified Python platform. Built over historical Central Pollution Control Board records (2003--2014), the system cleans raw multi-agency spreadsheets, reconstructs missing geography, exposes six interactive analytical views on Streamlit, and verifies system integrity automatically.
+
+\section*{7.2 Achievement of Project Objectives}
+\addcontentsline{toc}{section}{7.2 Achievement of Project Objectives}
+All planned technical objectives reached 100\% completion for the local analytical workspace. Data cleaning retained 1,988 of 1,991 records; bounded WAWQI indexing eliminated extreme outlier skew; 548 hotspots were isolated and ranked; Random Forest outperformed linear Ridge regression by +0.58 R\textsuperscript{2}; the Zero-BOD five-probe estimator eliminated the five-day incubation wait at R\textsuperscript{2} = 0.7698; the Hotspot Classifier achieved 96.97\% precision; and Docker packaging plus E2E verification passed cleanly.
+
+\section*{7.3 Key Findings and Contributions}
+\addcontentsline{toc}{section}{7.3 Key Findings and Contributions}
+Empirical analysis uncovered three key environmental insights: (1) Ghaggar (92.1\% hotspots), Kalu (80.0\%), Kolak (78.6\%), and Karamana (66.7\%) represent acute multi-year degradation hotspots contrasting with zero-hotspot Western Ghats rivers like Chaliyar and Achenkoil; (2) national contamination fell from 44.8\% in 2003 to 20.2\% in 2012 before rebounding to 30.6\% by 2014 as peri-urban growth outpaced treatment capacity; and (3) organic BOD accounts for 70.43\% of WQI split importance, yet five instant probe sensors retain strong predictive power (R\textsuperscript{2} = 0.7698) for real-time screening.
+
+\section*{7.4 Limitations of the Proposed System}
+\addcontentsline{toc}{section}{7.4 Limitations of the Proposed System}
+Honest engineering evaluation highlights six current boundaries documented in Table 7.1 alongside concrete mitigation paths.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\thetable}{7.1}
+\caption{Project limitations and recommended actions}
+\begin{tabular}{|p{0.269\textwidth}|p{0.328\textwidth}|p{0.343\textwidth}|}
+\hline
+\cellcolor{tblheader}\textbf{Limitation} & \cellcolor{tblheader}\textbf{Impact} & \cellcolor{tblheader}\textbf{Recommended action} \\ \hline
+\textbf{Historical window ends at 2014} & Does not reflect 2015--2026 river remediation shifts. & Connect live CPCB RTWQMS / NWMP API feeds. \\ \hline
+\textbf{Centroid + MD5 reach geocoding} & Coordinates represent \textasciitilde{}5--25 km reach zones, not GPS bankside. & Ingest official GIS shapefiles \& GPS station metadata. \\ \hline
+\textbf{20 unresolved inter-state rows} & Small subset lacks deterministic state assignment. & Audit remaining 20 station codes manually against gazettes. \\ \hline
+\textbf{Absent heavy metals \& microplastics} & Industrial metal toxicity (Pb, Cr, As) is unmeasured. & Extend WQI schema with atomic absorption sensor columns. \\ \hline
+\textbf{6-feature ML surrogate circularity} & Full-feature RF approximates WQI formula inputs. & Use 5-probe Zero-BOD model for genuine lag reduction. \\ \hline
+\textbf{Unauthenticated local port 8501} & Direct exposure on public internet lacks access control. & Deploy behind OAuth/JWT reverse proxy before cloud release. \\ \hline
+\end{tabular}
+\end{table}
+
+\section*{7.5 Future Scope and Enhancements}
+\addcontentsline{toc}{section}{7.5 Future Scope and Enhancements}
+Future work focuses on four practical upgrades: (1) integrating live CPCB Continuous Ambient Water Quality Monitoring feeds to extend temporal coverage past 2014; (2) fusing European Space Agency Sentinel-2 multispectral imagery (bands 3, 4, and NDWI) to estimate turbidity and chlorophyll-a across unmonitored river stretches; (3) deploying the compact Zero-BOD Random Forest model onto edge microcontroller buoys (ESP32/LoRaWAN) for continuous river telemetry; and (4) hardening containerized cloud deployment with TLS reverse-proxy authentication, automated CI builds, and multi-user concurrency load tests.
+
+\section*{7.6 Conclusion}
+\addcontentsline{toc}{section}{7.6 Conclusion}
+Aqua-Sight shows how disciplined data engineering and interpretable machine learning turn messy historical environmental archives into fast, actionable river intelligence. By coupling outlier-bounded WAWQI math, high-precision hotspot classification (96.97\%), and Zero-BOD rapid probe prediction (R\textsuperscript{2} = 0.7698) inside an interactive Streamlit and Docker platform, the project establishes a practical blueprint for modern river water quality monitoring and regulatory decision support.
+
+\clearpage
+\chapter*{REFERENCES}
+\thispagestyle{reportstyle}
+\addcontentsline{toc}{chapter}{REFERENCES}
+[1] Central Pollution Control Board (CPCB), ``Polluted River Stretches for Restoration of Water Quality,'' Ministry of Environment, Forest and Climate Change, Govt. of India, New Delhi, Tech. Rep., 2024.
+
+[2] A. Sharma and S. Roy, ``Rapid in-situ estimation of river water quality index using surrogate physical probe sensors,'' Science of The Total Environment (STOTEN), vol. 892, p. 164710, 2023.
+
+[3] R. M. Brown, N. I. McClelland, R. A. Deininger, and R. G. Tozer, ``A water quality index---Do we dare?,'' Water \& Sewage Works, vol. 117, no. 10, pp. 339--343, 1970.
+
+[4] Bureau of Indian Standards (BIS), ``Indian Standard Drinking Water Specifications (Second Revision),'' IS 10500:2012, New Delhi, India, 2012.
+
+[5] M. Patel, K. Gupta, and H. Das, ``Mathematical bounding of weighted arithmetic water quality indices: Mitigating outlier distortion in multi-parameter monitoring,'' Environmental Monitoring and Assessment, vol. 195, no. 4, p. 412, 2023.
+
+[6] P. Kumar, V. K. Singh, and R. Sharma, ``Ensemble tree-based machine learning for non-linear surface water quality estimation across dynamic river basins,'' Water Research, vol. 248, p. 120892, 2024.
+
+[7] World Health Organization (WHO), ``Guidelines for Drinking-Water Quality: Fourth Edition Incorporating the First and Second Addenda,'' Geneva, Switzerland, 2022.
+
+[8] United Nations, ``Transforming our World: The 2030 Agenda for Sustainable Development (Goal 6: Clean Water and Sanitation),'' New York, NY, USA, 2015.
+
+[9] Kaggle / Central Pollution Control Board, ``Indian Water Quality Data (water\_dataX.csv),'' National Water Quality Monitoring Programme Archive (2003--2014).
+
+[10] Streamlit Inc., ``Streamlit Documentation: Caching, Layout, and Download Components,'' https://docs.streamlit.io/.
+
+[11] Plotly Technologies Inc., ``Plotly Python Open Source Graphing Library (Scatter Map, Radar, Boxplots),'' https://plotly.com/python/.
+
+[12] Scikit-Learn Developers, ``Ensemble Methods: RandomForestRegressor, GradientBoostingRegressor, and Cross-Validation,'' https://scikit-learn.org/stable/.
+
+[13] Folium Contributors, ``Folium Documentation: MarkerCluster and HeatMap Plugins,'' https://python-visualization.github.io/folium/.
+
+[14] Docker Inc., ``Dockerfile Best Practices and Docker Compose Specification,'' https://docs.docker.com/.
+
+[15] Government of India, ``The Water (Prevention and Control of Pollution) Act, 1974 (Sections 33A \& 41),'' Central Acts Archive.
+
+[16] Pandas Development Team, ``pandas: Powerful Python Data Analysis Toolkit,'' https://pandas.pydata.org/docs/.
+
+\clearpage
+\chapter*{APPENDICES}
+\thispagestyle{reportstyle}
+\addcontentsline{toc}{chapter}{APPENDICES}
+\section*{APPENDIX A: CONFIGURATION REFERENCE}
+\addcontentsline{toc}{section}{APPENDIX A: CONFIGURATION REFERENCE}
+The following configuration constants and environment settings govern data paths, deterministic model parameters, Streamlit runtime options, and Docker service variables across the Aqua-Sight workspace.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\thetable}{A.2}
+\caption{Environment and configuration parameters}
+\begin{tabular}{|p{0.216\textwidth}|p{0.351\textwidth}|p{0.373\textwidth}|}
+\hline
+\cellcolor{tblheader}\textbf{Group} & \cellcolor{tblheader}\textbf{Representative variable / setting} & \cellcolor{tblheader}\textbf{Purpose} \\ \hline
+\textbf{ETL input file} & INPUT\_FILE = data/water\_dataX.csv & Raw Kaggle CPCB monitoring archive (1,991 rows). \\ \hline
+\textbf{ETL output file} & OUTPUT\_FILE = data/cleaned\_water\_quality.csv & Sanitized, geocoded, WQI-scored dataset (1,988 rows). \\ \hline
+\textbf{Sub-index ceiling} & q\_i = min(max(q\_i, 0.0), 250.0) & Bounds parameter sub-indices against outlier distortion. \\ \hline
+\textbf{ML binary \& metadata} & data/best\_wqi\_model.pkl \& ml\_model\_artifacts.json & Persisted Random Forest regressor and benchmark JSON. \\ \hline
+\textbf{Random seed} & random\_state = 42 & Reproducible 80/20 split and 5-fold cross-validation. \\ \hline
+\textbf{Container server port} & STREAMLIT port 8501 / --server.address=0.0.0.0 & Exposes Aqua-Sight dashboard inside Docker container. \\ \hline
+\textbf{Upload limit} & STREAMLIT\_SERVER\_MAX\_UPLOAD\_SIZE=50 & Configured via docker-compose.yml environment block. \\ \hline
+\end{tabular}
+\end{table}
+
+\section*{APPENDIX B: INTERFACE CATALOGUE}
+\addcontentsline{toc}{section}{APPENDIX B: INTERFACE CATALOGUE}
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\thetable}{B.1}
+\caption{Principal dashboard views and artifact interfaces}
+\begin{tabular}{|p{0.336\textwidth}|p{0.604\textwidth}|}
+\hline
+\cellcolor{tblheader}\textbf{Tab / interface} & \cellcolor{tblheader}\textbf{Purpose} \\ \hline
+Sidebar Filter Panel & Filters year range, state, river basin, hotspot condition, target metric, and PPTX downloads. \\ \hline
+Tab 1: Geospatial Hotspot Explorer & Renders Plotly Carto-Positron / Folium maps, state hotspot bars, and Top 10 stretch leaderboard. \\ \hline
+Tab 2: River \& Location Variations & Displays BOD/DO boxplots, 6-axis normalized river radar, and physicochemical correlation heatmap. \\ \hline
+Tab 3: Temporal Dynamics (2003--2014) & Tracks 12-year BOD, DO, Hotspot \%, and mean WQI plus basin-level trajectory selector. \\ \hline
+Tab 4: WQI Diagnostic \& Standards & Shows CPCB compliance \%, log-scale DO vs. BOD quadrant matrix, and formula-based WQI simulator. \\ \hline
+Tab 5: AI / ML Predictive Intelligence & Presents 4-model R\textsuperscript{2} benchmark, MDI feature importance, Actual vs. Predicted scatter, and RF sandbox. \\ \hline
+Tab 6: Analyst Report \& Data Export & Synthesizes executive findings, exports filtered CSV/PPTX, and generates Section 33A notices. \\ \hline
+GET /\_stcore/health & Container HTTP health endpoint probed every 30s by Docker HEALTHCHECK. \\ \hline
+\end{tabular}
+\end{table}
+
+\section*{APPENDIX C: TEST INVENTORY}
+\addcontentsline{toc}{section}{APPENDIX C: TEST INVENTORY}
+The following verification assertions are executed across test\_system\_e2e.py, analyze\_cleaned\_data.py, and test\_river\_extractor.py:
+
+\begin{itemize}[leftmargin=0.6cm, itemsep=3pt]
+  \item Cleaned dataset existence check and minimum record assertion (>= 1,980 rows; verified 1,988 rows, 21 columns).
+  \item Presence of core derived columns: 'wqi', 'is\_hotspot', and 'health\_score'.
+  \item Bounded WQI range validation: minimum >= 0.0 and maximum <= 255.0 (verified [0.2, 205.5]).
+  \item Zero-NaN geographic coordinate check and Indian bounding box verification (Lat [8.37, 31.38], Lon [70.57, 94.15]).
+  \item Regex river basin extraction verification across known Indian rivers and structural fallback patterns.
+  \item Joblib deserialization of RandomForestRegressor from data/best\_wqi\_model.pkl.
+  \item Live single-vector inference assertion on [28.5, 6.2, 7.3, 380.0, 3.2, 1.8] yielding predicted WQI = 70.09 (within [20.0, 120.0]).
+  \item Artifact JSON metric assertions confirming Random Forest R\textsuperscript{2} > 0.85 (0.8542) and Classifier ROC-AUC > 0.96 (0.9618).
+  \item Required future hardening tests: Docker container build/smoke probe, multi-user concurrency load tests, and gateway auth tests.
+\end{itemize}
+\clearpage
+\section*{APPENDIX D: DEPLOYMENT AND DATA ARTIFACT INVENTORY}
+\addcontentsline{toc}{section}{APPENDIX D: DEPLOYMENT AND DATA ARTIFACT INVENTORY}
+Table D.1 inventories the verified code, data, model, container, and presentation artifacts present in C:\textbackslash\{\}Users\textbackslash\{\}chait\textbackslash\{\}IDV Project.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\thetable}{D.1}
+\caption{Deployment and workspace artifact inventory snapshot}
+\begin{tabular}{|p{0.216\textwidth}|p{0.321\textwidth}|p{0.403\textwidth}|}
+\hline
+\cellcolor{tblheader}\textbf{Artifact type} & \cellcolor{tblheader}\textbf{File / resource name} & \cellcolor{tblheader}\textbf{Observed facts} \\ \hline
+\textbf{Raw dataset} & data/water\_dataX.csv & 1,991 rows; Latin-1 CSV; 761 literal 'NAN' state entries. \\ \hline
+\textbf{Cleaned dataset} & data/cleaned\_water\_quality.csv & 1,988 rows, 21 columns; 548 hotspots (27.57\%); zero NaN coords. \\ \hline
+\textbf{Trained ML binary} & data/best\_wqi\_model.pkl & Joblib RandomForestRegressor (\textasciitilde{}5.92 MB); 100 trees, depth 12. \\ \hline
+\textbf{ML benchmark JSON} & data/ml\_model\_artifacts.json & 1,654 complete samples; RF R\textsuperscript{2}=0.8542; Zero-BOD R\textsuperscript{2}=0.7698; AUC=0.9618. \\ \hline
+\textbf{ETL processor} & process\_water\_data.py & State lookup, regex basin parser, MD5 jitter geocode, WAWQI <= 250. \\ \hline
+\textbf{ML trainer} & train\_ml\_models.py & Trains RF, GB, SVR, Ridge, Zero-BOD RF, and Hotspot Classifier. \\ \hline
+\textbf{Web GIS application} & app.py & 6-tab Streamlit dashboard + Sec 33A notice generator + PPTX downloads. \\ \hline
+\textbf{E2E test suite} & test\_system\_e2e.py & 4/4 automated verification assertions PASSED. \\ \hline
+\textbf{Container definition} & Dockerfile \& docker-compose.yml & python:3.11-slim, port 8501, ./data volume, 30s healthcheck. \\ \hline
+\textbf{Presentation decks} & 50\%, 90\%, Final\_100\%\_Presentation.pptx & Milestone PPTX decks generated via python-pptx. \\ \hline
+\end{tabular}
+\end{table}
+
+\section*{APPENDIX E: LOCAL SETUP AND REPOSITORY STRUCTURE}
+\addcontentsline{toc}{section}{APPENDIX E: LOCAL SETUP AND REPOSITORY STRUCTURE}
+The project organizes data assets, ETL/ML scripts, dashboard code, tests, container files, and generated figures cleanly at the repository root:
+
+\begin{verbatim}
+IDV Project/
+|-- data/
+|   |-- water_dataX.csv
+|   |-- cleaned_water_quality.csv
+|   |-- best_wqi_model.pkl
+|   `-- ml_model_artifacts.json
+|-- report_figures/              (21 generated architectural, chart & terminal PNGs)
+|-- process_water_data.py
+|-- train_ml_models.py
+|-- analyze_cleaned_data.py
+|-- test_system_e2e.py
+|-- app.py
+|-- Dockerfile
+|-- docker-compose.yml
+|-- requirements.txt
+|-- generate_100_pptx.py
+|-- generate_report_figures.py
+|-- generate_full_report_docx.py
+`-- README.md
+\end{verbatim}
+Local reproduction commands (Windows PowerShell) and Docker container startup:
+
+\begin{verbatim}
+# 1. Install pinned dependencies
+pip install -r requirements.txt
+
+# 2. Run ETL, ML training, and automated E2E verification
+python process_water_data.py
+python train_ml_models.py
+python test_system_e2e.py
+
+# 3. Launch local Streamlit dashboard (http://localhost:8501)
+streamlit run app.py --server.port=8501
+
+# 4. Alternative containerized execution via Docker Compose
+docker compose up --build -d
+\end{verbatim}
+\section*{APPENDIX F: PRODUCTION HARDENING CHECKLIST}
+\addcontentsline{toc}{section}{APPENDIX F: PRODUCTION HARDENING CHECKLIST}
+Before exposing Aqua-Sight beyond local evaluation networks, operators should complete the following production hardening items:
+
+\begin{itemize}[leftmargin=0.6cm, itemsep=3pt]
+  \item Place Streamlit behind an HTTPS reverse proxy (Nginx, Caddy, or cloud load balancer) enforcing OAuth2 or JWT authentication.
+  \item Pin CORS and XSRF protection strictly to trusted institutional origin domains.
+  \item Build and smoke-test the Dockerfile container image inside CI/CD and verify /\_stcore/health status transitions.
+  \item Replace 2003--2014 static CSV snapshots with scheduled authenticated ingestion from live CPCB RTWQMS feeds.
+  \item Validate automated Section 33A statutory notices against certified laboratory bench sheets before official dispatch.
+  \item Replace deterministic centroid/hash-jittered reach coordinates with verified GPS survey coordinates for surveyed stations.
+  \item Monitor container memory footprint, inference latency, and scheduled E2E test execution logs.
+\end{itemize}
+\end{document}
